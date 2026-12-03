@@ -598,11 +598,10 @@ export default function LandingPage() {
       {/* Section 11: Footer */}
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-10">
         <div className="mx-auto flex max-w-[1360px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 text-xs text-[var(--text-muted)]">
-          <div className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="JSON Translator Studio" className="h-6 w-6 rounded" />
-            <div>
-              <div className="font-medium text-[var(--text-secondary)]">JSON Translator Studio</div>
-              <div>© {currentYear} JSON Translator Studio. Developer-first JSON localization.</div>
+          <div className="flex items-center gap-3">
+            <Logo className="h-9 w-auto" />
+            <div className="text-[var(--text-muted)]">
+              © {currentYear} Developer-first JSON localization.
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-5">

@@ -13,43 +13,53 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JSON Translator | Multilingual Key Converter",
-  description: "Translate your JSON files into 40+ languages instantly using Google Translate API. Ideal for internationalizing websites and apps.",
+  title: {
+    default: "JSON Translator Studio | Developer Localization Workspace",
+    template: "%s | JSON Translator Studio",
+  },
+  description:
+    "Translate, review, and export nested JSON localization files into 40+ languages with Translation Memory, Batch ZIP export, and OCR-to-JSON.",
   keywords: [
     "json translator",
+    "json localization studio",
     "i18n",
-    "language translation",
-    "google translate json",
-    "multilingual support",
-    "translate keys",
-    "json localization",
-    "internationalization tool",
-    "next.js translation",
-    "translate json app"
+    "next-intl",
+    "i18next",
+    "translation memory",
+    "batch localization",
+    "translate json app",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "JSON Translator | Multilingual Key Converter",
-    description: "Effortlessly translate your app or website's JSON content into multiple languages.",
+    title: "JSON Translator Studio | Developer Localization Workspace",
+    description:
+      "Translate, manage, review, and export your application JSON content across multiple languages.",
     url: "https://json-translator-omega.vercel.app/",
-    siteName: "JSON Translator",
+    siteName: "JSON Translator Studio",
     images: [
       {
-        url: "https://json-translator-omega.vercel.app/og-image.png", // replace with your image URL
+        url: "https://json-translator-omega.vercel.app/og-image.png",
         width: 1200,
         height: 630,
-        alt: "JSON Translator preview"
-      }
+        alt: "JSON Translator Studio preview",
+      },
     ],
     locale: "en_US",
-    type: "website"
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "JSON Translator",
-    description: "Translate your JSON keys into over 40 languages effortlessly.",
-    images: ["https://json-translator-omega.vercel.app/og-image.png"] // replace accordingly
+    title: "JSON Translator Studio",
+    description: "Translate your JSON keys into 40+ languages effortlessly.",
+    images: ["https://json-translator-omega.vercel.app/og-image.png"],
   },
-  metadataBase: new URL("https://json-translator-omega.vercel.app/")
+  metadataBase: new URL("https://json-translator-omega.vercel.app/"),
 };
 
 
