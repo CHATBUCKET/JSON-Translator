@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowDownTrayIcon, GlobeAltIcon, DocumentArrowUpIcon, ChevronDownIcon, CheckIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon, GlobeAltIcon, DocumentArrowUpIcon, ChevronDownIcon, CheckIcon, ArrowLeftIcon, PhotoIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 
 type LanguageOption = {
@@ -18,6 +18,7 @@ export default function HomePage() {
   const [customLangCode, setCustomLangCode] = useState("");
   const [progress, setProgress] = useState("");
   const [isTranslating, setIsTranslating] = useState(false);
+  const [isExtractingImage, setIsExtractingImage] = useState(false);
   const [translatedData, setTranslatedData] = useState<unknown>(null);
   const [manualJson, setManualJson] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -119,6 +120,55 @@ export default function HomePage() {
       return Object.values(obj).reduce((acc: number, value) => acc + countTotalStrings(value), 0);
     }
     return 0;
+  };
+
+  const handleImageUpload = async (file: File) => {
+    setIsExtractingImage(true);
+    const toastId = toast.loading("Extracting text from image...");
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("apikey", "helloworld");
+      formData.append("OCREngine", "2");
+
+      const res = await fetch("https://api.ocr.space/parse/image", {
+        method: "POST",
+        body: formData,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const data = await res.json();
+      const parsedText: string = data?.ParsedResults?.[0]?.ParsedText || "";
+      const lines = parsedText
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        toast.error("No text found in the image.", { id: toastId });
+        return;
+      }
+
+      const jsonObj: Record<string, string> = {};
+      lines.forEach((line, idx) => {
+        const match = line.match(/^([^:=]+)\s*[:=]\s*(.+)$/);
+        if (match) {
+          const key = match[1].trim().toLowerCase().replace(/\s+/g, "_");
+          jsonObj[key || `line_${idx + 1}`] = match[2].trim();
+        } else {
+          jsonObj[`line_${idx + 1}`] = line;
+        }
+      });
+
+      setManualJson(JSON.stringify(jsonObj, null, 2));
+      setTranslatedData(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      toast.success(`Extracted ${lines.length} lines to JSON!`, { id: toastId });
+    } catch {
+      toast.error("Failed to extract text from image.", { id: toastId });
+    } finally {
+      setIsExtractingImage(false);
+    }
   };
 
   const handleManualTranslate = async () => {
@@ -351,40 +401,66 @@ export default function HomePage() {
           </span>
         </div>
 
-        {/* File Upload */}
-        <div>
-          <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
-            Upload JSON File
-          </label>
-          <label className="flex items-center gap-3 rounded-xl border border-dashed border-white/15 bg-zinc-950/50 px-4 py-3 cursor-pointer hover:border-indigo-400/50 hover:bg-zinc-950/80 transition">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-300">
-              <DocumentArrowUpIcon className="w-5 h-5" />
-            </div>
-            <input
-              type="file"
-              accept=".json"
-              ref={fileInputRef}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
+              {/* File & Image Upload */}
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                    Upload JSON File
+                  </label>
+                  <label className="flex items-center gap-3 rounded-xl border border-dashed border-white/15 bg-zinc-950/50 px-3.5 py-2.5 cursor-pointer hover:border-indigo-400/50 hover:bg-zinc-950/80 transition">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-300">
+                      <DocumentArrowUpIcon className="w-4 h-4" />
+                    </div>
+                    <input
+                      type="file"
+                      accept=".json"
+                      ref={fileInputRef}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
 
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                  try {
-                    const text = event.target?.result as string;
-                    JSON.parse(text);
-                    setManualJson(text);
-                    toast.success("JSON file loaded!");
-                  } catch {
-                    toast.error("Invalid JSON file.");
-                  }
-                };
-                reader.readAsText(file);
-              }}
-              className="text-xs text-zinc-300 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-500/20 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-indigo-300 hover:file:bg-indigo-500/30 w-full bg-transparent outline-none cursor-pointer"
-            />
-          </label>
-        </div>
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                          try {
+                            const text = event.target?.result as string;
+                            JSON.parse(text);
+                            setManualJson(text);
+                            toast.success("JSON file loaded!");
+                          } catch {
+                            toast.error("Invalid JSON file.");
+                          }
+                        };
+                        reader.readAsText(file);
+                      }}
+                      className="text-xs text-zinc-300 file:mr-2 file:rounded-lg file:border-0 file:bg-indigo-500/20 file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-indigo-300 hover:file:bg-indigo-500/30 w-full bg-transparent outline-none cursor-pointer"
+                    />
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-2">
+                    Upload Image (OCR → JSON)
+                  </label>
+                  <label className="flex items-center gap-3 rounded-xl border border-dashed border-white/15 bg-zinc-950/50 px-3.5 py-2.5 cursor-pointer hover:border-violet-400/50 hover:bg-zinc-950/80 transition">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-violet-300">
+                      <PhotoIcon className="w-4 h-4" />
+                    </div>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={isExtractingImage}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          handleImageUpload(file);
+                          e.target.value = "";
+                        }
+                      }}
+                      className="text-xs text-zinc-300 file:mr-2 file:rounded-lg file:border-0 file:bg-violet-500/20 file:px-2.5 file:py-1 file:text-xs file:font-medium file:text-violet-300 hover:file:bg-violet-500/30 w-full bg-transparent outline-none cursor-pointer disabled:opacity-50"
+                    />
+                  </label>
+                </div>
+              </div>
 
               {/* Source JSON Editor */}
               <div className="flex flex-col rounded-2xl border border-white/10 bg-zinc-950/70 overflow-hidden">
