@@ -172,7 +172,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans scroll-smooth">
       {/* Section 1: Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 sm:px-8 h-16">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 sm:px-8 h-16">
           <Link href="/" className="flex items-center gap-2.5">
             <img src="/logo.svg" alt="JSON Translator Studio" className="h-7 w-7 rounded-md" />
             <span className="text-sm font-semibold tracking-tight">JSON Translator Studio</span>
@@ -206,7 +206,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <main className="mx-auto max-w-[1360px] px-5 sm:px-8">
         {/* Section 2: Hero Section */}
         <section className="py-16 sm:py-24">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -281,7 +281,7 @@ export default function LandingPage() {
 
               <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
                 <pre className="p-4 sm:p-5 text-xs font-mono text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap break-words">
-{`{
+                  {`{
   "welcome": "Welcome to our application",
   "dashboard": {
     "title": "Your Dashboard",
@@ -294,7 +294,7 @@ export default function LandingPage() {
 }`}
                 </pre>
                 <pre className="p-4 sm:p-5 text-xs font-mono text-emerald-500 leading-relaxed whitespace-pre-wrap break-words">
-{`{
+                  {`{
   "welcome": "Bienvenido a nuestra aplicación",
   "dashboard": {
     "title": "Tu Panel",
@@ -540,13 +540,13 @@ export default function LandingPage() {
 
         {/* Section 9: FAQ */}
         <section id="faq" className="py-16 border-t border-[var(--border-subtle)]">
-          <div className="mb-8">
+          <div className="mb-8 text-center">
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Frequently Asked Questions
             </h2>
           </div>
 
-          <div className="space-y-3 max-w-4xl">
+          <div className="space-y-3 max-w-4xl mx-auto">
             {faqs.map((faq) => (
               <details
                 key={faq.q}
@@ -586,7 +586,7 @@ export default function LandingPage() {
 
       {/* Section 11: Footer */}
       <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-10">
-        <div className="mx-auto flex max-w-[1200px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 text-xs text-[var(--text-muted)]">
+        <div className="mx-auto flex max-w-[1360px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5">
             <img src="/logo.svg" alt="JSON Translator Studio" className="h-6 w-6 rounded" />
             <div>

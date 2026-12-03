@@ -39,6 +39,10 @@ html.light {
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  font-size: 18px;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);

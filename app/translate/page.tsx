@@ -16,7 +16,6 @@ import {
 import toast from "react-hot-toast";
 import {
   BatchLanguageTask,
-  GlossaryEntry,
   HistoryProject,
   LanguageOption,
   ReviewEntry,
@@ -45,8 +44,6 @@ import AppHeader from "../components/AppHeader";
 import DashboardOverview from "../components/DashboardOverview";
 import ReviewPanel from "../components/ReviewPanel";
 import MemoryPanel from "../components/MemoryPanel";
-import GlossaryPanel from "../components/GlossaryPanel";
-import ComparePanel from "../components/ComparePanel";
 import BatchPanel from "../components/BatchPanel";
 import HistoryPanel from "../components/HistoryPanel";
 import SettingsPanel from "../components/SettingsPanel";
@@ -56,8 +53,6 @@ const TAB_TITLES: Record<StudioTab, string> = {
   translator: "JSON Translator",
   review: "Translation Review",
   memory: "Translation Memory",
-  glossary: "Glossary & Dictionary",
-  compare: "JSON Compare & Diagnostics",
   batch: "Batch Localization",
   history: "Translation History",
   settings: "Advanced Settings",
@@ -87,7 +82,6 @@ export default function TranslateStudioPage() {
   const [outputView, setOutputView] = useState<"json" | "tree" | "table">("json");
 
   const [memoryEntries, setMemoryEntries] = useState<TranslationMemoryEntry[]>([]);
-  const [glossaryEntries, setGlossaryEntries] = useState<GlossaryEntry[]>([]);
   const [historyItems, setHistoryItems] = useState<HistoryProject[]>([]);
   const [settings, setSettings] = useState<TranslationSettings>(DEFAULT_SETTINGS);
 
@@ -121,7 +115,6 @@ export default function TranslateStudioPage() {
 
   useEffect(() => {
     dbGetAll<TranslationMemoryEntry>("memory").then(setMemoryEntries);
-    dbGetAll<GlossaryEntry>("glossary").then(setGlossaryEntries);
     dbGetAll<HistoryProject>("history").then((items) =>
       setHistoryItems(items.sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 20))
     );
@@ -370,7 +363,7 @@ export default function TranslateStudioPage() {
           sourceData: jsonValidation.data,
           targetLang: activeLangCode,
           settings,
-          glossary: glossaryEntries,
+          glossary: [],
           memoryEntries,
           signal: controller.signal,
           onProgress: (done, total) => {
@@ -447,7 +440,7 @@ export default function TranslateStudioPage() {
             sourceData: jsonValidation.data,
             targetLang: target.code,
             settings,
-            glossary: glossaryEntries,
+            glossary: [],
             memoryEntries,
             signal: controller.signal,
             isPaused: () => batchPausedRef.current,
@@ -1046,29 +1039,6 @@ export default function TranslateStudioPage() {
                   setMemoryEntries([]);
                   toast.success("Translation memory cleared");
                 }}
-              />
-            )}
-
-            {activeTab === "glossary" && (
-              <GlossaryPanel
-                entries={glossaryEntries}
-                onAdd={(entry) => {
-                  dbPut("glossary", entry);
-                  setGlossaryEntries((prev) => [entry, ...prev]);
-                  toast.success("Glossary term added");
-                }}
-                onDelete={(id) => {
-                  dbDelete("glossary", id);
-                  setGlossaryEntries((prev) => prev.filter((g) => g.id !== id));
-                }}
-              />
-            )}
-
-            {activeTab === "compare" && (
-              <ComparePanel
-                sourceRaw={manualJson}
-                sourceData={jsonValidation.valid ? jsonValidation.data : null}
-                translatedData={translatedData}
               />
             )}
 

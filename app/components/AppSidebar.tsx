@@ -5,8 +5,6 @@ import {
   LanguageIcon,
   ClipboardDocumentCheckIcon,
   CircleStackIcon,
-  BookOpenIcon,
-  ArrowsRightLeftIcon,
   QueueListIcon,
   ClockIcon,
   Cog6ToothIcon,
@@ -19,8 +17,6 @@ export type StudioTab =
   | "translator"
   | "review"
   | "memory"
-  | "glossary"
-  | "compare"
   | "batch"
   | "history"
   | "settings";
@@ -37,13 +33,11 @@ const NAV_GROUPS: NavGroup[] = [
       { id: "translator", label: "JSON Translator", icon: LanguageIcon },
       { id: "review", label: "Translation Review", icon: ClipboardDocumentCheckIcon },
       { id: "memory", label: "Translation Memory", icon: CircleStackIcon },
-      { id: "glossary", label: "Glossary", icon: BookOpenIcon },
     ],
   },
   {
     title: "DEVELOPER TOOLS",
     items: [
-      { id: "compare", label: "JSON Compare", icon: ArrowsRightLeftIcon },
       { id: "batch", label: "Batch Localization", icon: QueueListIcon },
       { id: "history", label: "Translation History", icon: ClockIcon },
     ],
