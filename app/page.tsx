@@ -20,7 +20,7 @@ import {
 const capabilities = [
   {
     icon: LanguageIcon,
-    color: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+    color: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
     title: "JSON Translation",
     points: [
       "Translate nested JSON structures.",
@@ -50,7 +50,7 @@ const capabilities = [
   },
   {
     icon: BookOpenIcon,
-    color: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+    color: "bg-orange-500/15 text-orange-400 border-orange-500/30",
     title: "Glossary Management",
     points: [
       "Define preferred translations.",
@@ -60,7 +60,7 @@ const capabilities = [
   },
   {
     icon: ArrowsRightLeftIcon,
-    color: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+    color: "bg-teal-500/15 text-teal-400 border-teal-500/30",
     title: "JSON Compare",
     points: [
       "Compare source and translated JSON.",
@@ -83,14 +83,14 @@ const capabilities = [
 const workflowSteps = [
   {
     step: "01",
-    color: "text-blue-400",
+    color: "text-emerald-400",
     icon: DocumentArrowUpIcon,
     title: "Import Your Content",
     description: "Paste JSON, upload files, or fetch JSON from a public URL.",
   },
   {
     step: "02",
-    color: "text-violet-400",
+    color: "text-orange-400",
     icon: LanguageIcon,
     title: "Translate and Review",
     description: "Choose your languages, translate content, and review every string.",
@@ -106,7 +106,7 @@ const workflowSteps = [
 
 const demoLanguages = [
   { name: "Spanish", code: "es", pct: 100, bar: "bg-emerald-500" },
-  { name: "French", code: "fr", pct: 92, bar: "bg-blue-500" },
+  { name: "French", code: "fr", pct: 92, bar: "bg-teal-500" },
   { name: "German", code: "de", pct: 85, bar: "bg-amber-500" },
   { name: "Japanese", code: "ja", pct: 74, bar: "bg-rose-500" },
 ];
@@ -228,7 +228,7 @@ export default function LandingPage() {
               <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight leading-[1.1]">
                 Localize Your JSON.
                 <br />
-                <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-green-400 bg-clip-text text-transparent">
                   Build for the World.
                 </span>
               </h1>

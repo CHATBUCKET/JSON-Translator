@@ -15,12 +15,12 @@ export default function Logo({ className = "h-12 w-auto" }: { className?: string
       </desc>
       <defs>
         <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#A855F7" />
-          <stop offset="1" stopColor="#3B82F6" />
+          <stop offset="0" stopColor="#52525b" />
+          <stop offset="1" stopColor="#a1a1aa" />
         </linearGradient>
         <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#A855F7" />
-          <stop offset="1" stopColor="#38BDF8" />
+          <stop offset="0" stopColor="#71717a" />
+          <stop offset="1" stopColor="#d4d4d8" />
         </linearGradient>
       </defs>
 
@@ -116,7 +116,7 @@ export default function Logo({ className = "h-12 w-auto" }: { className?: string
         <path
           d="M100 13C120 -2 148 0 163 16M155 5L166 17L150 20"
           fill="none"
-          stroke="#A855F7"
+          stroke="#71717a"
           strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -124,7 +124,7 @@ export default function Logo({ className = "h-12 w-auto" }: { className?: string
         <path
           d="M135 193C115 207 87 205 72 190M80 201L69 189L85 186"
           fill="none"
-          stroke="#38BDF8"
+          stroke="#a1a1aa"
           strokeWidth="5"
           strokeLinecap="round"
           strokeLinejoin="round"

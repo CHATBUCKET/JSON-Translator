@@ -572,8 +572,8 @@ export default function TranslateStudioPage() {
         <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
           <div className={isFullscreen ? "w-full" : "mx-auto max-w-7xl"}>
             {activeTab === "translator" && (
-              <div className="grid lg:grid-cols-2 gap-4 items-start">
-                {/* Left Section: Controls & Source Input */}
+              <div className="flex flex-col gap-4">
+                {/* Top Controls Bar */}
                 <div className="flex flex-col gap-3">
                   <div className="grid sm:grid-cols-2 gap-3">
                     <div className="relative" ref={dropdownRef}>
@@ -723,6 +723,11 @@ export default function TranslateStudioPage() {
                       {isFetchingUrl ? "Fetching..." : "Fetch URL"}
                     </button>
                   </div>
+                </div>
+
+                <div className="grid lg:grid-cols-2 gap-4 items-start">
+                  {/* Left Section: Source Input */}
+                  <div className="flex flex-col gap-3">
 
                   {/* Source JSON Editor */}
                   <div className="flex flex-col rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
@@ -817,8 +822,7 @@ export default function TranslateStudioPage() {
                         }
                       }}
                       placeholder='{\n  "greeting": "Hello {{name}}"\n}'
-                      rows={13}
-                      className="w-full bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-y"
+                      className="w-full h-[380px] bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
                     />
                     {!jsonValidation.valid && (
                       <div className="border-t border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-[11px] text-rose-500 font-mono">
@@ -910,13 +914,12 @@ export default function TranslateStudioPage() {
                         value={translatedData ? JSON.stringify(translatedData, null, 2) : ""}
                         placeholder="Translated JSON will appear here..."
                         readOnly
-                        rows={22}
-                        className="w-full flex-1 bg-transparent text-emerald-500 placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-y"
+                        className="w-full h-[380px] bg-transparent text-emerald-500 placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
                       />
                     )}
 
                     {outputView === "tree" && (
-                      <div className="flex-1 max-h-[32rem] overflow-y-auto p-3.5">
+                      <div className="h-[380px] overflow-y-auto p-3.5">
                         {translatedData ? (
                           <JsonTreeView data={translatedData} />
                         ) : (
@@ -928,7 +931,7 @@ export default function TranslateStudioPage() {
                     )}
 
                     {outputView === "table" && (
-                      <div className="flex-1 max-h-[32rem] overflow-y-auto p-3">
+                      <div className="h-[380px] overflow-y-auto p-3">
                         {translatedData ? (
                           <table className="w-full text-left text-xs">
                             <thead className="text-[var(--text-muted)] border-b border-[var(--border-subtle)]">
@@ -988,6 +991,7 @@ export default function TranslateStudioPage() {
                   </div>
                 </div>
               </div>
+            </div>
             )}
 
             {activeTab === "review" && (
