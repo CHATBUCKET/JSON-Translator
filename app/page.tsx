@@ -19,6 +19,7 @@ import {
 const capabilities = [
   {
     icon: LanguageIcon,
+    color: "bg-blue-500/15 text-blue-400 border-blue-500/30",
     title: "JSON Translation",
     points: [
       "Translate nested JSON structures.",
@@ -28,6 +29,7 @@ const capabilities = [
   },
   {
     icon: ClipboardDocumentCheckIcon,
+    color: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
     title: "Translation Review",
     points: [
       "Review source and translated strings.",
@@ -37,6 +39,7 @@ const capabilities = [
   },
   {
     icon: CircleStackIcon,
+    color: "bg-amber-500/15 text-amber-400 border-amber-500/30",
     title: "Translation Memory",
     points: [
       "Reuse previously translated phrases.",
@@ -46,6 +49,7 @@ const capabilities = [
   },
   {
     icon: BookOpenIcon,
+    color: "bg-violet-500/15 text-violet-400 border-violet-500/30",
     title: "Glossary Management",
     points: [
       "Define preferred translations.",
@@ -55,6 +59,7 @@ const capabilities = [
   },
   {
     icon: ArrowsRightLeftIcon,
+    color: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
     title: "JSON Compare",
     points: [
       "Compare source and translated JSON.",
@@ -64,6 +69,7 @@ const capabilities = [
   },
   {
     icon: QueueListIcon,
+    color: "bg-rose-500/15 text-rose-400 border-rose-500/30",
     title: "Batch Localization",
     points: [
       "Translate into multiple languages.",
@@ -76,18 +82,21 @@ const capabilities = [
 const workflowSteps = [
   {
     step: "01",
+    color: "text-blue-400",
     icon: DocumentArrowUpIcon,
     title: "Import Your Content",
     description: "Paste JSON, upload files, or fetch JSON from a public URL.",
   },
   {
     step: "02",
+    color: "text-violet-400",
     icon: LanguageIcon,
     title: "Translate and Review",
     description: "Choose your languages, translate content, and review every string.",
   },
   {
     step: "03",
+    color: "text-emerald-400",
     icon: ArrowDownTrayIcon,
     title: "Export and Integrate",
     description: "Download your translated JSON or export multiple locale files.",
@@ -95,10 +104,10 @@ const workflowSteps = [
 ];
 
 const demoLanguages = [
-  { name: "Spanish", code: "es", pct: 100 },
-  { name: "French", code: "fr", pct: 92 },
-  { name: "German", code: "de", pct: 85 },
-  { name: "Japanese", code: "ja", pct: 74 },
+  { name: "Spanish", code: "es", pct: 100, bar: "bg-emerald-500" },
+  { name: "French", code: "fr", pct: 92, bar: "bg-blue-500" },
+  { name: "German", code: "de", pct: 85, bar: "bg-amber-500" },
+  { name: "Japanese", code: "ja", pct: 74, bar: "bg-rose-500" },
 ];
 
 const techStack = [
@@ -219,7 +228,9 @@ export default function LandingPage() {
               <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight leading-[1.1]">
                 Localize Your JSON.
                 <br />
-                Build for the World.
+                <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+                  Build for the World.
+                </span>
               </h1>
               <p className="mt-5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
                 Translate, manage, review, and export your application content across multiple languages with a developer-first JSON localization workspace.
@@ -228,7 +239,7 @@ export default function LandingPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/translate"
-                  className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
+                  className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
                 >
                   <span>Open Translator</span>
                   <ArrowRightIcon className="w-4 h-4" />
@@ -333,7 +344,7 @@ export default function LandingPage() {
                   key={cap.title}
                   className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 min-h-[176px] hover:border-[var(--border-strong)] transition"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--accent)] mb-4">
+                  <div className={`flex h-9 w-9 items-center justify-center rounded-md border mb-4 ${cap.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-semibold text-[var(--text-primary)]">{cap.title}</h3>
@@ -419,10 +430,10 @@ export default function LandingPage() {
                   className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-mono font-semibold text-[var(--accent)]">
+                    <span className={`text-[11px] font-mono font-semibold ${s.color}`}>
                       STEP {s.step}
                     </span>
-                    <Icon className="w-4 h-4 text-[var(--text-muted)]" />
+                    <Icon className={`w-4 h-4 ${s.color}`} />
                   </div>
                   <h3 className="text-sm font-semibold">{s.title}</h3>
                   <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -480,7 +491,7 @@ export default function LandingPage() {
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-[var(--bg-secondary)] overflow-hidden">
                     <div
-                      className="h-full bg-[var(--accent)]"
+                      className={`h-full ${lang.bar}`}
                       style={{ width: `${lang.pct}%` }}
                     />
                   </div>
