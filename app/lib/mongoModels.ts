@@ -2,12 +2,20 @@ import { Collection, ObjectId } from "mongodb";
 import { getDb } from "./mongodb";
 import { UserRole } from "./auth";
 
+export interface LoginHistoryEntry {
+  timestamp: Date;
+  userAgent: string;
+  ip: string;
+}
+
 export interface UserDocument {
   _id?: ObjectId;
   name: string;
   email: string;
   passwordHash: string;
   role: UserRole;
+  avatarUrl?: string;
+  loginHistory?: LoginHistoryEntry[];
   createdAt: Date;
   updatedAt?: Date;
 }

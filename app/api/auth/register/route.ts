@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/app/lib/mongodb";
-import { hashPassword, SESSION_COOKIE, signSessionToken } from "@/app/lib/auth";
+import {
+  ACCESS_COOKIE,
+  hashPassword,
+  REFRESH_COOKIE,
+  signAccessToken,
+  signRefreshToken,
+} from "@/app/lib/auth";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(80),
@@ -38,17 +44,26 @@ export async function POST(req: Request) {
       createdAt: new Date(),
     });
 
-    const token = await signSessionToken({
+    const sessionUser = {
       userId: result.insertedId.toString(),
       email,
       name,
-      role: "user",
-    });
+      role: "user" as const,
+    };
+    const accessToken = await signAccessToken(sessionUser);
+    const refreshToken = await signRefreshToken(sessionUser);
 
     const res = NextResponse.json({
       user: { id: result.insertedId.toString(), name, email, role: "user" },
     });
-    res.cookies.set(SESSION_COOKIE, token, {
+    res.cookies.set(ACCESS_COOKIE, accessToken, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 15,
+    });
+    res.cookies.set(REFRESH_COOKIE, refreshToken, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",

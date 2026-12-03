@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./components/Logo";
+import { getSessionUser } from "./lib/auth";
 import {
   ArrowRightIcon,
   LanguageIcon,
@@ -175,8 +176,9 @@ const faqs = [
   },
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
   const currentYear = new Date().getFullYear();
+  const sessionUser = await getSessionUser();
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans scroll-smooth">
@@ -204,19 +206,23 @@ export default function LandingPage() {
 
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            <Link
-              href="/login"
-              className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/translate"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
-            >
-              <span>Open Translator</span>
-              <ArrowRightIcon className="w-3.5 h-3.5" />
-            </Link>
+            {sessionUser ? (
+              <Link
+                href="/translate"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
+              >
+                <span>Open Translator</span>
+                <ArrowRightIcon className="w-3.5 h-3.5" />
+              </Link>
+            ) : (
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
+              >
+                <span>Sign In</span>
+                <ArrowRightIcon className="w-3.5 h-3.5" />
+              </Link>
+            )}
           </div>
         </div>
       </header>

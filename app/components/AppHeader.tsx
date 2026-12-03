@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bars3Icon, ArrowLeftIcon, Cog6ToothIcon, ArrowRightOnRectangleIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, ArrowLeftIcon, Cog6ToothIcon, ArrowRightOnRectangleIcon, UserCircleIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import ThemeToggle from "../ThemeToggle";
 
@@ -56,6 +56,13 @@ export default function AppHeader({
           <Cog6ToothIcon className="w-4 h-4" />
         </button>
         <ThemeToggle />
+        <Link
+          href="/profile"
+          title="User Profile"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+        >
+          <UserCircleIcon className="w-4 h-4" />
+        </Link>
         <button
           type="button"
           onClick={handleLogout}
@@ -64,13 +71,7 @@ export default function AppHeader({
         >
           <ArrowRightOnRectangleIcon className="w-4 h-4" />
         </button>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
-        >
-          <ArrowLeftIcon className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Home</span>
-        </Link>
+
       </div>
     </header>
   );

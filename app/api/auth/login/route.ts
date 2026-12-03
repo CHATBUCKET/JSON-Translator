@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/app/lib/mongodb";
-import { SESSION_COOKIE, signSessionToken, verifyPassword } from "@/app/lib/auth";
+import {
+  ACCESS_COOKIE,
+  REFRESH_COOKIE,
+  signAccessToken,
+  signRefreshToken,
+  UserRole,
+  verifyPassword,
+} from "@/app/lib/auth";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").toLowerCase(),
@@ -32,13 +39,29 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
 
-    const role = user.role === "admin" ? "admin" : "user";
-    const token = await signSessionToken({
+    const userAgent = req.headers.get("user-agent") || "Unknown";
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1";
+    await db.collection("users").updateOne(
+      { _id: user._id },
+      {
+        $push: {
+          loginHistory: {
+            $each: [{ timestamp: new Date(), userAgent, ip }],
+            $slice: -20,
+          },
+        } as never,
+      }
+    );
+
+    const role: UserRole = user.role === "admin" ? "admin" : "user";
+    const sessionUser = {
       userId: user._id.toString(),
       email: String(user.email),
       name: String(user.name),
       role,
-    });
+    };
+    const accessToken = await signAccessToken(sessionUser);
+    const refreshToken = await signRefreshToken(sessionUser);
 
     const res = NextResponse.json({
       user: {
@@ -48,7 +71,14 @@ export async function POST(req: Request) {
         role,
       },
     });
-    res.cookies.set(SESSION_COOKIE, token, {
+    res.cookies.set(ACCESS_COOKIE, accessToken, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 15,
+    });
+    res.cookies.set(REFRESH_COOKIE, refreshToken, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",

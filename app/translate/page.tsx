@@ -151,7 +151,7 @@ export default function TranslateStudioPage() {
           setLanguages([...apiLanguages, { name: "Others", code: "" }]);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -383,8 +383,7 @@ export default function TranslateStudioPage() {
       const total = entries.length;
       const pct = total > 0 ? Math.round(((total - failedCount) / total) * 100) : 100;
       setProgress(
-        `Translated ${total} strings (${memoryHits} from memory${
-          failedCount ? `, ${failedCount} failed` : ""
+        `Translated ${total} strings (${memoryHits} from memory${failedCount ? `, ${failedCount} failed` : ""
         }).`
       );
 
@@ -459,14 +458,14 @@ export default function TranslateStudioPage() {
           prev.map((t) =>
             t.code === target.code
               ? {
-                  ...t,
-                  status: failedCount > 0 && failedCount === entries.length ? "failed" : "completed",
-                  progress: 100,
-                  total: entries.length,
-                  completedCount: entries.length,
-                  failedCount,
-                  result,
-                }
+                ...t,
+                status: failedCount > 0 && failedCount === entries.length ? "failed" : "completed",
+                progress: 100,
+                total: entries.length,
+                completedCount: entries.length,
+                failedCount,
+                result,
+              }
               : t
           )
         );
@@ -552,595 +551,591 @@ export default function TranslateStudioPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans">
       <div className="mx-auto flex min-h-screen w-full max-w-[1440px] border-x border-[var(--border-subtle)]">
-      <AppSidebar
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
-      />
-
-      <div className="flex-1 flex flex-col min-w-0">
-        <AppHeader
-          title={TAB_TITLES[activeTab]}
-          fileName={currentFileName}
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          onOpenSettings={() => setActiveTab("settings")}
+        <AppSidebar
+          activeTab={activeTab}
+          onSelectTab={setActiveTab}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
         />
 
-        <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
-          <div className={isFullscreen ? "w-full" : "mx-auto max-w-7xl"}>
-            {activeTab === "translator" && (
-              <div className="flex flex-col gap-4">
-                {/* Top Controls Bar */}
-                <div className="flex flex-col gap-3">
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    <div className="relative" ref={dropdownRef}>
-                      <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
-                        Target Language
+        <div className="flex-1 flex flex-col min-w-0">
+          <AppHeader
+            title={TAB_TITLES[activeTab]}
+            fileName={currentFileName}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+            onOpenSettings={() => setActiveTab("settings")}
+          />
+
+          <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+            <div className={isFullscreen ? "w-full" : "mx-auto max-w-7xl"}>
+              {activeTab === "translator" && (
+                <div className="flex flex-col gap-4">
+                  {/* Top Controls Bar */}
+                  <div className="flex flex-col gap-3">
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      <div className="relative" ref={dropdownRef}>
+                        <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+                          Target Language
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => setIsDropdownOpen((prev) => !prev)}
+                          className="w-full flex items-center justify-between rounded-md bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none hover:border-[var(--border-strong)] transition cursor-pointer"
+                        >
+                          <span>
+                            {matchedLang ? `${matchedLang.name} (${matchedLang.code})` : "Others"}
+                          </span>
+                          <ChevronDownIcon
+                            className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${isDropdownOpen ? "rotate-180" : ""
+                              }`}
+                          />
+                        </button>
+
+                        {isDropdownOpen && (
+                          <div className="absolute z-50 mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-xl overflow-hidden">
+                            <div className="p-2 border-b border-[var(--border-subtle)]">
+                              <input
+                                type="text"
+                                placeholder="Search language..."
+                                value={langSearch}
+                                onChange={(e) => setLangSearch(e.target.value)}
+                                autoFocus
+                                className="w-full rounded-md bg-[var(--bg-elevated)] text-[var(--text-primary)] placeholder-[var(--text-muted)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs outline-none"
+                              />
+                            </div>
+                            <ul className="max-h-56 overflow-y-auto py-1">
+                              {filteredLanguages.map((lang) => {
+                                const isSelected = matchedLang?.code === lang.code && lang.code !== "";
+                                return (
+                                  <li key={lang.code || "others"}>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setLanguageCode(lang.code);
+                                        setCustomLangCode("");
+                                        setIsDropdownOpen(false);
+                                        setLangSearch("");
+                                      }}
+                                      className={`w-full flex items-center justify-between px-3 py-1.5 text-left text-xs transition cursor-pointer ${isSelected
+                                          ? "bg-[var(--accent)]/15 text-[var(--accent)] font-medium"
+                                          : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                                        }`}
+                                    >
+                                      <span>
+                                        {lang.name}{" "}
+                                        <span className="text-[11px] text-[var(--text-muted)]">
+                                          {lang.code ? `(${lang.code})` : ""}
+                                        </span>
+                                      </span>
+                                      {isSelected && <CheckIcon className="w-3.5 h-3.5" />}
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+                          Custom Language Code
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g., haw, ps, lo"
+                          value={customLangCode}
+                          onChange={(e) => setCustomLangCode(e.target.value)}
+                          className="w-full rounded-md bg-[var(--bg-card)] text-[var(--text-primary)] placeholder-[var(--text-muted)] border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)] transition"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Drag-and-drop & File Upload */}
+                    <div
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDragging(true);
+                      }}
+                      onDragLeave={() => setIsDragging(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setIsDragging(false);
+                        handleFilesUpload(e.dataTransfer.files);
+                      }}
+                      className={`grid sm:grid-cols-2 gap-2.5 rounded-lg transition ${isDragging ? "ring-2 ring-[var(--accent)] p-1" : ""
+                        }`}
+                    >
+                      <label className="flex items-center gap-2.5 rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 cursor-pointer hover:border-[var(--accent)] transition">
+                        <DocumentArrowUpIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                        <span className="text-xs text-[var(--text-secondary)] truncate">
+                          Upload JSON / CSV
+                        </span>
+                        <input
+                          type="file"
+                          accept=".json,.csv"
+                          multiple
+                          ref={fileInputRef}
+                          onChange={(e) => handleFilesUpload(e.target.files)}
+                          className="hidden"
+                        />
                       </label>
+
+                      <label className="flex items-center gap-2.5 rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 cursor-pointer hover:border-[var(--accent)] transition">
+                        <PhotoIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                        <span className="text-xs text-[var(--text-secondary)] truncate">
+                          {isExtractingImage ? "Extracting..." : "Upload Image (OCR)"}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={isExtractingImage}
+                          onChange={(e) => {
+                            handleFilesUpload(e.target.files);
+                            e.target.value = "";
+                          }}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    {/* URL Import */}
+                    <div className="flex gap-2">
+                      <input
+                        type="url"
+                        placeholder="Paste public JSON URL (e.g., GitHub raw link)..."
+                        value={jsonUrl}
+                        onChange={(e) => setJsonUrl(e.target.value)}
+                        className="flex-1 rounded-md bg-[var(--bg-card)] text-[var(--text-primary)] placeholder-[var(--text-muted)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
+                      />
                       <button
                         type="button"
-                        onClick={() => setIsDropdownOpen((prev) => !prev)}
-                        className="w-full flex items-center justify-between rounded-md bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none hover:border-[var(--border-strong)] transition cursor-pointer"
+                        onClick={handleUrlImport}
+                        disabled={isFetchingUrl}
+                        className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition cursor-pointer"
                       >
-                        <span>
-                          {matchedLang ? `${matchedLang.name} (${matchedLang.code})` : "Others"}
-                        </span>
-                        <ChevronDownIcon
-                          className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${
-                            isDropdownOpen ? "rotate-180" : ""
-                          }`}
-                        />
+                        {isFetchingUrl ? "Fetching..." : "Fetch URL"}
                       </button>
+                    </div>
+                  </div>
 
-                      {isDropdownOpen && (
-                        <div className="absolute z-50 mt-1.5 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-xl overflow-hidden">
-                          <div className="p-2 border-b border-[var(--border-subtle)]">
-                            <input
-                              type="text"
-                              placeholder="Search language..."
-                              value={langSearch}
-                              onChange={(e) => setLangSearch(e.target.value)}
-                              autoFocus
-                              className="w-full rounded-md bg-[var(--bg-elevated)] text-[var(--text-primary)] placeholder-[var(--text-muted)] border border-[var(--border-subtle)] px-2.5 py-1.5 text-xs outline-none"
-                            />
+                  <div className="grid lg:grid-cols-2 gap-4 items-start">
+                    {/* Left Section: Source Input */}
+                    <div className="flex flex-col gap-3">
+
+                      {/* Source JSON Editor */}
+                      <div className="flex flex-col rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-medium text-[var(--text-secondary)]">
+                              Source JSON
+                            </span>
+                            <button
+                              type="button"
+                              onClick={handleUndo}
+                              disabled={undoStack.length === 0}
+                              title="Undo"
+                              className="p-1 rounded hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] disabled:opacity-30 cursor-pointer"
+                            >
+                              <ArrowUturnLeftIcon className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleRedo}
+                              disabled={redoStack.length === 0}
+                              title="Redo"
+                              className="p-1 rounded hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] disabled:opacity-30 cursor-pointer"
+                            >
+                              <ArrowUturnRightIcon className="w-3.5 h-3.5" />
+                            </button>
                           </div>
-                          <ul className="max-h-56 overflow-y-auto py-1">
-                            {filteredLanguages.map((lang) => {
-                              const isSelected = matchedLang?.code === lang.code && lang.code !== "";
-                              return (
-                                <li key={lang.code || "others"}>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      setLanguageCode(lang.code);
-                                      setCustomLangCode("");
-                                      setIsDropdownOpen(false);
-                                      setLangSearch("");
-                                    }}
-                                    className={`w-full flex items-center justify-between px-3 py-1.5 text-left text-xs transition cursor-pointer ${
-                                      isSelected
-                                        ? "bg-[var(--accent)]/15 text-[var(--accent)] font-medium"
-                                        : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-                                    }`}
-                                  >
-                                    <span>
-                                      {lang.name}{" "}
-                                      <span className="text-[11px] text-[var(--text-muted)]">
-                                        {lang.code ? `(${lang.code})` : ""}
-                                      </span>
-                                    </span>
-                                    {isSelected && <CheckIcon className="w-3.5 h-3.5" />}
-                                  </button>
-                                </li>
-                              );
-                            })}
-                          </ul>
+                          <div className="flex flex-wrap items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!jsonValidation.valid) return toast.error("Invalid JSON");
+                                updateJsonWithUndo(JSON.stringify(jsonValidation.data, null, 2));
+                              }}
+                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              Format
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!jsonValidation.valid) return toast.error("Invalid JSON");
+                                updateJsonWithUndo(JSON.stringify(jsonValidation.data));
+                              }}
+                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              Minify
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!jsonValidation.valid) return toast.error("Invalid JSON");
+                                updateJsonWithUndo(
+                                  JSON.stringify(sortJsonKeys(jsonValidation.data), null, 2)
+                                );
+                                toast.success("Keys sorted alphabetically");
+                              }}
+                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              Sort
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                updateJsonWithUndo(
+                                  JSON.stringify(
+                                    {
+                                      nav: { home: "Home", about: "About Us", contact: "Contact" },
+                                      hero: {
+                                        title: "Welcome {{name}} to our app",
+                                        subtitle: "Translate your JSON files effortlessly.",
+                                      },
+                                    },
+                                    null,
+                                    2
+                                  )
+                                );
+                              }}
+                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--accent)] cursor-pointer"
+                            >
+                              Sample
+                            </button>
+                          </div>
                         </div>
+                        <textarea
+                          value={manualJson}
+                          onChange={(e) => updateJsonWithUndo(e.target.value)}
+                          onKeyDown={(e) => {
+                            if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                              e.preventDefault();
+                              handleManualTranslate();
+                            }
+                          }}
+                          placeholder='{\n  "greeting": "Hello {{name}}"\n}'
+                          className="w-full h-[380px] bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
+                        />
+                        {!jsonValidation.valid && (
+                          <div className="border-t border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-[11px] text-rose-500 font-mono">
+                            Syntax Error
+                            {jsonValidation.line
+                              ? ` (Line ${jsonValidation.line}, Col ${jsonValidation.column})`
+                              : ""}
+                            : {jsonValidation.error}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex gap-2">
+                        <button
+                          onClick={handleManualTranslate}
+                          disabled={isTranslating}
+                          className="flex-1 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-2.5 text-xs font-semibold text-white transition disabled:opacity-50 cursor-pointer"
+                        >
+                          {isTranslating
+                            ? "Translating..."
+                            : `Translate to ${selectedLangName} (${activeLangCode || "none"})`}
+                        </button>
+                        {isTranslating && (
+                          <button
+                            type="button"
+                            onClick={() => abortControllerRef.current?.abort()}
+                            className="rounded-md border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-2.5 text-xs font-semibold text-rose-500 inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <StopIcon className="w-4 h-4" />
+                            Cancel
+                          </button>
+                        )}
+                      </div>
+
+                      {progress && (
+                        <div className="text-xs text-[var(--text-secondary)]">{progress}</div>
                       )}
                     </div>
 
-                    <div>
-                      <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
-                        Custom Language Code
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g., haw, ps, lo"
-                        value={customLangCode}
-                        onChange={(e) => setCustomLangCode(e.target.value)}
-                        className="w-full rounded-md bg-[var(--bg-card)] text-[var(--text-primary)] placeholder-[var(--text-muted)] border border-[var(--border-subtle)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)] transition"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Drag-and-drop & File Upload */}
-                  <div
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setIsDragging(true);
-                    }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={(e) => {
-                      e.preventDefault();
-                      setIsDragging(false);
-                      handleFilesUpload(e.dataTransfer.files);
-                    }}
-                    className={`grid sm:grid-cols-2 gap-2.5 rounded-lg transition ${
-                      isDragging ? "ring-2 ring-[var(--accent)] p-1" : ""
-                    }`}
-                  >
-                    <label className="flex items-center gap-2.5 rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 cursor-pointer hover:border-[var(--accent)] transition">
-                      <DocumentArrowUpIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                      <span className="text-xs text-[var(--text-secondary)] truncate">
-                        Upload JSON / CSV
-                      </span>
-                      <input
-                        type="file"
-                        accept=".json,.csv"
-                        multiple
-                        ref={fileInputRef}
-                        onChange={(e) => handleFilesUpload(e.target.files)}
-                        className="hidden"
-                      />
-                    </label>
-
-                    <label className="flex items-center gap-2.5 rounded-md border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 cursor-pointer hover:border-[var(--accent)] transition">
-                      <PhotoIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                      <span className="text-xs text-[var(--text-secondary)] truncate">
-                        {isExtractingImage ? "Extracting..." : "Upload Image (OCR)"}
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        disabled={isExtractingImage}
-                        onChange={(e) => {
-                          handleFilesUpload(e.target.files);
-                          e.target.value = "";
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-
-                  {/* URL Import */}
-                  <div className="flex gap-2">
-                    <input
-                      type="url"
-                      placeholder="Paste public JSON URL (e.g., GitHub raw link)..."
-                      value={jsonUrl}
-                      onChange={(e) => setJsonUrl(e.target.value)}
-                      className="flex-1 rounded-md bg-[var(--bg-card)] text-[var(--text-primary)] placeholder-[var(--text-muted)] border border-[var(--border-subtle)] px-3 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleUrlImport}
-                      disabled={isFetchingUrl}
-                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition cursor-pointer"
-                    >
-                      {isFetchingUrl ? "Fetching..." : "Fetch URL"}
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid lg:grid-cols-2 gap-4 items-start">
-                  {/* Left Section: Source Input */}
-                  <div className="flex flex-col gap-3">
-
-                  {/* Source JSON Editor */}
-                  <div className="flex flex-col rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-medium text-[var(--text-secondary)]">
-                          Source JSON
-                        </span>
-                        <button
-                          type="button"
-                          onClick={handleUndo}
-                          disabled={undoStack.length === 0}
-                          title="Undo"
-                          className="p-1 rounded hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowUturnLeftIcon className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleRedo}
-                          disabled={redoStack.length === 0}
-                          title="Redo"
-                          className="p-1 rounded hover:bg-[var(--bg-elevated)] text-[var(--text-muted)] disabled:opacity-30 cursor-pointer"
-                        >
-                          <ArrowUturnRightIcon className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (!jsonValidation.valid) return toast.error("Invalid JSON");
-                            updateJsonWithUndo(JSON.stringify(jsonValidation.data, null, 2));
-                          }}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                        >
-                          Format
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (!jsonValidation.valid) return toast.error("Invalid JSON");
-                            updateJsonWithUndo(JSON.stringify(jsonValidation.data));
-                          }}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                        >
-                          Minify
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (!jsonValidation.valid) return toast.error("Invalid JSON");
-                            updateJsonWithUndo(
-                              JSON.stringify(sortJsonKeys(jsonValidation.data), null, 2)
-                            );
-                            toast.success("Keys sorted alphabetically");
-                          }}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                        >
-                          Sort
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            updateJsonWithUndo(
-                              JSON.stringify(
-                                {
-                                  nav: { home: "Home", about: "About Us", contact: "Contact" },
-                                  hero: {
-                                    title: "Welcome {{name}} to our app",
-                                    subtitle: "Translate your JSON files effortlessly.",
-                                  },
-                                },
-                                null,
-                                2
-                              )
-                            );
-                          }}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--accent)] cursor-pointer"
-                        >
-                          Sample
-                        </button>
-                      </div>
-                    </div>
-                    <textarea
-                      value={manualJson}
-                      onChange={(e) => updateJsonWithUndo(e.target.value)}
-                      onKeyDown={(e) => {
-                        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-                          e.preventDefault();
-                          handleManualTranslate();
-                        }
-                      }}
-                      placeholder='{\n  "greeting": "Hello {{name}}"\n}'
-                      className="w-full h-[380px] bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
-                    />
-                    {!jsonValidation.valid && (
-                      <div className="border-t border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-[11px] text-rose-500 font-mono">
-                        Syntax Error
-                        {jsonValidation.line
-                          ? ` (Line ${jsonValidation.line}, Col ${jsonValidation.column})`
-                          : ""}
-                        : {jsonValidation.error}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex gap-2">
-                    <button
-                      onClick={handleManualTranslate}
-                      disabled={isTranslating}
-                      className="flex-1 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-2.5 text-xs font-semibold text-white transition disabled:opacity-50 cursor-pointer"
-                    >
-                      {isTranslating
-                        ? "Translating..."
-                        : `Translate to ${selectedLangName} (${activeLangCode || "none"})`}
-                    </button>
-                    {isTranslating && (
-                      <button
-                        type="button"
-                        onClick={() => abortControllerRef.current?.abort()}
-                        className="rounded-md border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-2.5 text-xs font-semibold text-rose-500 inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <StopIcon className="w-4 h-4" />
-                        Cancel
-                      </button>
-                    )}
-                  </div>
-
-                  {progress && (
-                    <div className="text-xs text-[var(--text-secondary)]">{progress}</div>
-                  )}
-                </div>
-
-                {/* Right Section: Output */}
-                <div className="flex flex-col gap-3 h-full">
-                  <div className="flex-1 flex flex-col rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-[var(--text-secondary)]">
-                          Output
-                        </span>
-                        <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5">
-                          {(["json", "tree", "table"] as const).map((v) => (
-                            <button
-                              key={v}
-                              type="button"
-                              onClick={() => setOutputView(v)}
-                              className={`px-2 py-0.5 text-[11px] capitalize rounded transition cursor-pointer ${
-                                outputView === v
-                                  ? "bg-[var(--accent)] text-white"
-                                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                              }`}
-                            >
-                              {v}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setIsFullscreen((p) => !p)}
-                          title="Toggle Fullscreen"
-                          className="p-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-                        >
-                          {isFullscreen ? (
-                            <ArrowsPointingInIcon className="w-3.5 h-3.5" />
-                          ) : (
-                            <ArrowsPointingOutIcon className="w-3.5 h-3.5" />
-                          )}
-                        </button>
-                        <button
-                          onClick={() => copyToClipboard(translatedData)}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:opacity-80 transition cursor-pointer"
-                        >
-                          Copy JSON
-                        </button>
-                      </div>
-                    </div>
-
-                    {outputView === "json" && (
-                      <textarea
-                        value={translatedData ? JSON.stringify(translatedData, null, 2) : ""}
-                        placeholder="Translated JSON will appear here..."
-                        readOnly
-                        className="w-full h-[380px] bg-transparent text-emerald-500 placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
-                      />
-                    )}
-
-                    {outputView === "tree" && (
-                      <div className="h-[380px] overflow-y-auto p-3.5">
-                        {translatedData ? (
-                          <JsonTreeView data={translatedData} />
-                        ) : (
-                          <p className="text-xs text-[var(--text-muted)] text-center py-12">
-                            Translate JSON to explore the interactive tree view.
-                          </p>
-                        )}
-                      </div>
-                    )}
-
-                    {outputView === "table" && (
-                      <div className="h-[380px] overflow-y-auto p-3">
-                        {translatedData ? (
-                          <table className="w-full text-left text-xs">
-                            <thead className="text-[var(--text-muted)] border-b border-[var(--border-subtle)]">
-                              <tr>
-                                <th className="py-2 px-2 font-medium">Key</th>
-                                <th className="py-2 px-2 font-medium">Translated Value</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[var(--border-subtle)]">
-                              {flattenJson(translatedData).map((row) => (
-                                <tr key={row.path}>
-                                  <td className="py-2 px-2 font-mono text-[var(--text-secondary)] align-top">
-                                    {row.path}
-                                  </td>
-                                  <td className="py-1.5 px-2">
-                                    <input
-                                      type="text"
-                                      value={String(row.value ?? "")}
-                                      onChange={(e) =>
-                                        setTranslatedData((prev: unknown) =>
-                                          setNestedValue(prev, row.path, e.target.value)
-                                        )
-                                      }
-                                      className="w-full rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-2 py-1 text-emerald-500 outline-none focus:border-[var(--accent)]"
-                                    />
-                                  </td>
-                                </tr>
+                    {/* Right Section: Output */}
+                    <div className="flex flex-col gap-3 h-full">
+                      <div className="flex-1 flex flex-col rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2">
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-medium text-[var(--text-secondary)]">
+                              Output
+                            </span>
+                            <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5">
+                              {(["json", "tree", "table"] as const).map((v) => (
+                                <button
+                                  key={v}
+                                  type="button"
+                                  onClick={() => setOutputView(v)}
+                                  className={`px-2 py-0.5 text-[11px] capitalize rounded transition cursor-pointer ${outputView === v
+                                      ? "bg-[var(--accent)] text-white"
+                                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                                    }`}
+                                >
+                                  {v}
+                                </button>
                               ))}
-                            </tbody>
-                          </table>
-                        ) : (
-                          <p className="text-xs text-[var(--text-muted)] text-center py-12">
-                            Translate JSON first to edit in table view.
-                          </p>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setIsFullscreen((p) => !p)}
+                              title="Toggle Fullscreen"
+                              className="p-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              {isFullscreen ? (
+                                <ArrowsPointingInIcon className="w-3.5 h-3.5" />
+                              ) : (
+                                <ArrowsPointingOutIcon className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                            <button
+                              onClick={() => copyToClipboard(translatedData)}
+                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:opacity-80 transition cursor-pointer"
+                            >
+                              Copy JSON
+                            </button>
+                          </div>
+                        </div>
+
+                        {outputView === "json" && (
+                          <textarea
+                            value={translatedData ? JSON.stringify(translatedData, null, 2) : ""}
+                            placeholder="Translated JSON will appear here..."
+                            readOnly
+                            className="w-full h-[380px] bg-transparent text-emerald-500 placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
+                          />
+                        )}
+
+                        {outputView === "tree" && (
+                          <div className="h-[380px] overflow-y-auto p-3.5">
+                            {translatedData ? (
+                              <JsonTreeView data={translatedData} />
+                            ) : (
+                              <p className="text-xs text-[var(--text-muted)] text-center py-12">
+                                Translate JSON to explore the interactive tree view.
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        {outputView === "table" && (
+                          <div className="h-[380px] overflow-y-auto p-3">
+                            {translatedData ? (
+                              <table className="w-full text-left text-xs">
+                                <thead className="text-[var(--text-muted)] border-b border-[var(--border-subtle)]">
+                                  <tr>
+                                    <th className="py-2 px-2 font-medium">Key</th>
+                                    <th className="py-2 px-2 font-medium">Translated Value</th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[var(--border-subtle)]">
+                                  {flattenJson(translatedData).map((row) => (
+                                    <tr key={row.path}>
+                                      <td className="py-2 px-2 font-mono text-[var(--text-secondary)] align-top">
+                                        {row.path}
+                                      </td>
+                                      <td className="py-1.5 px-2">
+                                        <input
+                                          type="text"
+                                          value={String(row.value ?? "")}
+                                          onChange={(e) =>
+                                            setTranslatedData((prev: unknown) =>
+                                              setNestedValue(prev, row.path, e.target.value)
+                                            )
+                                          }
+                                          className="w-full rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-2 py-1 text-emerald-500 outline-none focus:border-[var(--accent)]"
+                                        />
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            ) : (
+                              <p className="text-xs text-[var(--text-muted)] text-center py-12">
+                                Translate JSON first to edit in table view.
+                              </p>
+                            )}
+                          </div>
                         )}
                       </div>
-                    )}
-                  </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      onClick={handleDownload}
-                      disabled={!translatedData}
-                      className="w-full rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-4 py-2 text-xs font-semibold text-emerald-500 flex items-center justify-center gap-2 transition disabled:opacity-40 cursor-pointer"
-                    >
-                      <ArrowDownTrayIcon className="w-4 h-4" />
-                      Download JSON
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleExportCsv}
-                      disabled={!translatedData}
-                      className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] flex items-center justify-center gap-2 transition disabled:opacity-40 cursor-pointer"
-                    >
-                      Export CSV
-                    </button>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button
+                          onClick={handleDownload}
+                          disabled={!translatedData}
+                          className="w-full rounded-md border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20 px-4 py-2 text-xs font-semibold text-emerald-500 flex items-center justify-center gap-2 transition disabled:opacity-40 cursor-pointer"
+                        >
+                          <ArrowDownTrayIcon className="w-4 h-4" />
+                          Download JSON
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleExportCsv}
+                          disabled={!translatedData}
+                          className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] flex items-center justify-center gap-2 transition disabled:opacity-40 cursor-pointer"
+                        >
+                          Export CSV
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
+
+              {activeTab === "review" && (
+                <ReviewPanel
+                  entries={reviewEntries}
+                  onUpdateEntry={(path, newValue, status: TranslationStatus) => {
+                    setReviewEntries((prev) =>
+                      prev.map((e) => (e.path === path ? { ...e, translated: newValue, status } : e))
+                    );
+                    setTranslatedData((prev: unknown) => setNestedValue(prev, path, newValue));
+                  }}
+                  onRevertEntry={(path) => {
+                    const found = reviewEntries.find((e) => e.path === path);
+                    if (!found) return;
+                    setReviewEntries((prev) =>
+                      prev.map((e) =>
+                        e.path === path ? { ...e, translated: e.source, status: "pending" } : e
+                      )
+                    );
+                    setTranslatedData((prev: unknown) => setNestedValue(prev, path, found.source));
+                  }}
+                />
+              )}
+
+              {activeTab === "memory" && (
+                <MemoryPanel
+                  entries={memoryEntries}
+                  onUpdate={(entry) => {
+                    dbPut("memory", entry);
+                    setMemoryEntries((prev) => prev.map((m) => (m.id === entry.id ? entry : m)));
+                  }}
+                  onDelete={(id) => {
+                    dbDelete("memory", id);
+                    setMemoryEntries((prev) => prev.filter((m) => m.id !== id));
+                  }}
+                  onClearAll={() => {
+                    dbClear("memory");
+                    setMemoryEntries([]);
+                    toast.success("Translation memory cleared");
+                  }}
+                />
+              )}
+
+              {activeTab === "batch" && (
+                <BatchPanel
+                  languages={languages}
+                  tasks={batchTasks}
+                  isRunning={isBatchRunning}
+                  isPaused={isBatchPaused}
+                  onAddLanguage={(lang) => {
+                    if (batchTasks.some((t) => t.code === lang.code)) return;
+                    setBatchTasks((prev) => [
+                      ...prev,
+                      {
+                        code: lang.code,
+                        name: lang.name,
+                        status: "queued",
+                        progress: 0,
+                        total: 0,
+                        completedCount: 0,
+                        failedCount: 0,
+                        result: null,
+                      },
+                    ]);
+                  }}
+                  onRemoveLanguage={(code) =>
+                    setBatchTasks((prev) => prev.filter((t) => t.code !== code))
+                  }
+                  onStartBatch={() => handleStartBatch(false)}
+                  onTogglePause={() => {
+                    batchPausedRef.current = !batchPausedRef.current;
+                    setIsBatchPaused(batchPausedRef.current);
+                  }}
+                  onCancelBatch={() => batchAbortRef.current?.abort()}
+                  onRetryFailed={() => handleStartBatch(true)}
+                  onDownloadZip={handleDownloadZip}
+                />
+              )}
+
+              {activeTab === "history" && (
+                <HistoryPanel
+                  items={historyItems}
+                  onRestore={(item) => {
+                    setManualJson(JSON.stringify(item.sourceData, null, 2));
+                    setTranslatedData(item.translatedData);
+                    setLanguageCode(item.targetLang);
+                    setActiveTab("translator");
+                    toast.success("Project restored!");
+                  }}
+                  onDelete={(id) => {
+                    dbDelete("history", id);
+                    setHistoryItems((prev) => prev.filter((h) => h.id !== id));
+                  }}
+                  onClearAll={() => {
+                    dbClear("history");
+                    setHistoryItems([]);
+                    toast.success("History cleared");
+                  }}
+                />
+              )}
+
+              {activeTab === "settings" && (
+                <SettingsPanel
+                  settings={settings}
+                  onChange={(next) => {
+                    const parsed = translationSettingsSchema.safeParse(next);
+                    if (!parsed.success) {
+                      toast.error(parsed.error.issues[0]?.message || "Invalid settings value.");
+                      return;
+                    }
+                    setSettings(parsed.data);
+                    try {
+                      localStorage.setItem("jts_settings", JSON.stringify(parsed.data));
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  onReset={() => {
+                    setSettings(DEFAULT_SETTINGS);
+                    localStorage.removeItem("jts_settings");
+                    toast.success("Settings reset to defaults");
+                  }}
+                />
+              )}
             </div>
-            )}
+          </main>
 
-            {activeTab === "review" && (
-              <ReviewPanel
-                entries={reviewEntries}
-                onUpdateEntry={(path, newValue, status: TranslationStatus) => {
-                  setReviewEntries((prev) =>
-                    prev.map((e) => (e.path === path ? { ...e, translated: newValue, status } : e))
-                  );
-                  setTranslatedData((prev: unknown) => setNestedValue(prev, path, newValue));
-                }}
-                onRevertEntry={(path) => {
-                  const found = reviewEntries.find((e) => e.path === path);
-                  if (!found) return;
-                  setReviewEntries((prev) =>
-                    prev.map((e) =>
-                      e.path === path ? { ...e, translated: e.source, status: "pending" } : e
-                    )
-                  );
-                  setTranslatedData((prev: unknown) => setNestedValue(prev, path, found.source));
-                }}
-              />
-            )}
-
-            {activeTab === "memory" && (
-              <MemoryPanel
-                entries={memoryEntries}
-                onUpdate={(entry) => {
-                  dbPut("memory", entry);
-                  setMemoryEntries((prev) => prev.map((m) => (m.id === entry.id ? entry : m)));
-                }}
-                onDelete={(id) => {
-                  dbDelete("memory", id);
-                  setMemoryEntries((prev) => prev.filter((m) => m.id !== id));
-                }}
-                onClearAll={() => {
-                  dbClear("memory");
-                  setMemoryEntries([]);
-                  toast.success("Translation memory cleared");
-                }}
-              />
-            )}
-
-            {activeTab === "batch" && (
-              <BatchPanel
-                languages={languages}
-                tasks={batchTasks}
-                isRunning={isBatchRunning}
-                isPaused={isBatchPaused}
-                onAddLanguage={(lang) => {
-                  if (batchTasks.some((t) => t.code === lang.code)) return;
-                  setBatchTasks((prev) => [
-                    ...prev,
-                    {
-                      code: lang.code,
-                      name: lang.name,
-                      status: "queued",
-                      progress: 0,
-                      total: 0,
-                      completedCount: 0,
-                      failedCount: 0,
-                      result: null,
-                    },
-                  ]);
-                }}
-                onRemoveLanguage={(code) =>
-                  setBatchTasks((prev) => prev.filter((t) => t.code !== code))
+          {/* Compact Bottom Status Bar */}
+          <footer className="h-8 shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 sm:px-6 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+            <div className="flex items-center gap-4">
+              <span>Keys: {totalSourceKeys}</span>
+              <span>
+                Translated:{" "}
+                {
+                  reviewEntries.filter(
+                    (e) => e.status === "translated" || e.status === "reviewed" || e.status === "memory"
+                  ).length
                 }
-                onStartBatch={() => handleStartBatch(false)}
-                onTogglePause={() => {
-                  batchPausedRef.current = !batchPausedRef.current;
-                  setIsBatchPaused(batchPausedRef.current);
-                }}
-                onCancelBatch={() => batchAbortRef.current?.abort()}
-                onRetryFailed={() => handleStartBatch(true)}
-                onDownloadZip={handleDownloadZip}
-              />
-            )}
-
-            {activeTab === "history" && (
-              <HistoryPanel
-                items={historyItems}
-                onRestore={(item) => {
-                  setManualJson(JSON.stringify(item.sourceData, null, 2));
-                  setTranslatedData(item.translatedData);
-                  setLanguageCode(item.targetLang);
-                  setActiveTab("translator");
-                  toast.success("Project restored!");
-                }}
-                onDelete={(id) => {
-                  dbDelete("history", id);
-                  setHistoryItems((prev) => prev.filter((h) => h.id !== id));
-                }}
-                onClearAll={() => {
-                  dbClear("history");
-                  setHistoryItems([]);
-                  toast.success("History cleared");
-                }}
-              />
-            )}
-
-            {activeTab === "settings" && (
-              <SettingsPanel
-                settings={settings}
-                onChange={(next) => {
-                  const parsed = translationSettingsSchema.safeParse(next);
-                  if (!parsed.success) {
-                    toast.error(parsed.error.issues[0]?.message || "Invalid settings value.");
-                    return;
-                  }
-                  setSettings(parsed.data);
-                  try {
-                    localStorage.setItem("jts_settings", JSON.stringify(parsed.data));
-                  } catch {
-                    // ignore
-                  }
-                }}
-                onReset={() => {
-                  setSettings(DEFAULT_SETTINGS);
-                  localStorage.removeItem("jts_settings");
-                  toast.success("Settings reset to defaults");
-                }}
-              />
-            )}
-          </div>
-        </main>
-
-        {/* Compact Bottom Status Bar */}
-        <footer className="h-8 shrink-0 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 sm:px-6 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-          <div className="flex items-center gap-4">
-            <span>Keys: {totalSourceKeys}</span>
-            <span>
-              Translated:{" "}
-              {
-                reviewEntries.filter(
-                  (e) => e.status === "translated" || e.status === "reviewed" || e.status === "memory"
-                ).length
-              }
-            </span>
-            <span>Failed: {reviewEntries.filter((e) => e.status === "failed").length}</span>
-          </div>
-          <div>
-            JSON:{" "}
-            <span className={jsonValidation.valid ? "text-emerald-500" : "text-rose-500"}>
-              {jsonValidation.valid ? "Valid" : "Invalid"}
-            </span>
-          </div>
-        </footer>
-      </div>
+              </span>
+              <span>Failed: {reviewEntries.filter((e) => e.status === "failed").length}</span>
+            </div>
+            <div>
+              JSON:{" "}
+              <span className={jsonValidation.valid ? "text-emerald-500" : "text-rose-500"}>
+                {jsonValidation.valid ? "Valid" : "Invalid"}
+              </span>
+            </div>
+          </footer>
+        </div>
       </div>
     </div>
   );
