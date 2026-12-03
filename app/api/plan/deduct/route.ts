@@ -6,7 +6,7 @@ import { getUsersCollection } from "@/app/lib/mongoModels";
 import { getPlanConfig } from "@/app/lib/plans";
 
 const deductSchema = z.object({
-  translatedKeys: z.number().int().min(0),
+  characters: z.number().int().min(0),
 });
 
 export async function POST(req: Request) {
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const parsed = deductSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid key count." }, { status: 400 });
+      return NextResponse.json({ error: "Invalid character count." }, { status: 400 });
     }
 
     const users = await getUsersCollection();
@@ -26,14 +26,15 @@ export async function POST(req: Request) {
 
     const config = getPlanConfig(user.plan);
     const currentBalance = typeof user.balanceInr === "number" ? user.balanceInr : 1500;
-    const cost = Math.ceil(parsed.data.translatedKeys * config.perKeyInr);
+    const chars = parsed.data.characters;
+    const cost = chars > 0 ? Math.max(1, Math.ceil(chars * config.perCharInr)) : 0;
     const newBalance = Math.max(0, currentBalance - cost);
 
     const billEntry =
       cost > 0
         ? {
             id: Date.now().toString(),
-            plan: `Translation (${parsed.data.translatedKeys} keys • ${config.name})`,
+            plan: `Translation (${chars} chars • ${config.name})`,
             amountInr: cost,
             date: new Date(),
             status: "paid" as const,
