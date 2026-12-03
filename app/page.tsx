@@ -205,6 +205,12 @@ export default function LandingPage() {
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <Link
+              href="/login"
+              className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition"
+            >
+              Sign In
+            </Link>
+            <Link
               href="/translate"
               className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
             >
