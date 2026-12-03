@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "JSON Translator",
     images: [
       {
-        url: "https://json-translator-omega.vercel.app//og-image.png", // replace with your image URL
+        url: "https://json-translator-omega.vercel.app/og-image.png", // replace with your image URL
         width: 1200,
         height: 630,
         alt: "JSON Translator preview"
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JSON Translator",
     description: "Translate your JSON keys into over 40 languages effortlessly.",
-    images: ["https://json-translator-omega.vercel.app//og-image.png"] // replace accordingly
+    images: ["https://json-translator-omega.vercel.app/og-image.png"] // replace accordingly
   },
   metadataBase: new URL("https://json-translator-omega.vercel.app/")
 };
