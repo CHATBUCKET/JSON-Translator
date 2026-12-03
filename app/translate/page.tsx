@@ -113,10 +113,28 @@ export default function TranslateStudioPage() {
   }, [jsonValidation]);
 
   useEffect(() => {
-    dbGetAll<TranslationMemoryEntry>("memory").then(setMemoryEntries);
-    dbGetAll<HistoryProject>("history").then((items) =>
-      setHistoryItems(items.sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 20))
-    );
+    dbGetAll<TranslationMemoryEntry>("memory").then((localMem) => {
+      setMemoryEntries(localMem);
+      fetch("/api/memory")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (Array.isArray(d?.entries) && d.entries.length > 0) {
+            setMemoryEntries(d.entries);
+          }
+        })
+        .catch(() => {});
+    });
+    dbGetAll<HistoryProject>("history").then((items) => {
+      setHistoryItems(items.sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 20));
+      fetch("/api/projects")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (Array.isArray(d?.projects) && d.projects.length > 0) {
+            setHistoryItems(d.projects);
+          }
+        })
+        .catch(() => {});
+    });
     try {
       const draft = localStorage.getItem("jts_autosave_draft");
       if (draft) setManualJson(draft);
@@ -371,6 +389,11 @@ export default function TranslateStudioPage() {
           },
           onMemorySave: (entry) => {
             dbPut("memory", entry);
+            fetch("/api/memory", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(entry),
+            }).catch(() => {});
             setMemoryEntries((prev) => {
               const filtered = prev.filter((m) => m.id !== entry.id);
               return [entry, ...filtered];
@@ -398,6 +421,11 @@ export default function TranslateStudioPage() {
         translatedData: result,
       };
       await dbPut("history", historyItem);
+      fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...historyItem, fileName: currentFileName }),
+      }).catch(() => {});
       setHistoryItems((prev) => [historyItem, ...prev].slice(0, 20));
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {

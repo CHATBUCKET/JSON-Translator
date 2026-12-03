@@ -7,6 +7,7 @@ import { z } from "zod";
 import toast from "react-hot-toast";
 import Logo from "../components/Logo";
 import ThemeToggle from "../ThemeToggle";
+import Input from "../components/ui/Input";
 
 const loginUiSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -65,19 +66,14 @@ export default function LoginPage() {
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-                Email
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
-              />
-            </div>
+            <Input
+              label="Email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+            />
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
@@ -88,13 +84,12 @@ export default function LoginPage() {
                   Forgot password?
                 </Link>
               </div>
-              <input
+              <Input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
               />
             </div>
 
