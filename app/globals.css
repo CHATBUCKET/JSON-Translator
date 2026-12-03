@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #050507;
-  --bg-secondary: #0c0c0f;
-  --bg-card: #111116;
-  --bg-elevated: #1a1a22;
-  --border-subtle: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
-  --accent: #646464;
-  --accent-hover: #7a7a7a;
-  --success: #10b981;
-  --warning: #fb923c;
-  --error: #ef4444;
+  --bg-primary: #070B0A;
+  --bg-secondary: #090c0b;
+  --bg-card: #090c0b;
+  --bg-elevated: #1A2924;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --text-primary: #F0FDF4;
+  --text-secondary: #A7BDB2;
+  --text-muted: #71877B;
+  --accent: #10B981;
+  --accent-hover: #34D399;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #F87171;
 }
 
 html.light {
-  --bg-primary: #f8fafc;
-  --bg-secondary: #f1f5f9;
-  --bg-card: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --accent: #18181b;
-  --accent-hover: #27272a;
+  --bg-primary: #F7FAF9;
+  --bg-secondary: #EEF5F2;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #E5F2EC;
+  --border-subtle: #DCE9E2;
+  --border-strong: #C5D9CD;
+  --text-primary: #10231A;
+  --text-secondary: #405B4C;
+  --text-muted: #71877B;
+  --accent: #059669;
+  --accent-hover: #047857;
   --success: #059669;
-  --warning: #ea580c;
-  --error: #dc2626;
+  --warning: #D97706;
+  --error: #DC2626;
 }
 
 @theme inline {

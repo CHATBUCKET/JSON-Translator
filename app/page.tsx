@@ -51,21 +51,21 @@ const capabilities = [
   {
     icon: BookOpenIcon,
     color: "bg-orange-500/15 text-orange-400 border-orange-500/30",
-    title: "Glossary Management",
+    title: "OCR & Multi-Format Input",
     points: [
-      "Define preferred translations.",
-      "Protect technical terms and brand names.",
-      "Support language-specific terminology.",
+      "Upload .json and .csv files.",
+      "Extract text from images into JSON via OCR.",
+      "Fetch JSON directly from public URLs.",
     ],
   },
   {
     icon: ArrowsRightLeftIcon,
     color: "bg-teal-500/15 text-teal-400 border-teal-500/30",
-    title: "JSON Compare",
+    title: "History & Smart Settings",
     points: [
-      "Compare source and translated JSON.",
-      "Identify added, removed, and modified keys.",
-      "Detect missing values and structural issues.",
+      "Restore up to 20 recent projects from IndexedDB.",
+      "Protect placeholders, HTML tags, URLs, and emails.",
+      "Configure tone and request concurrency.",
     ],
   },
   {
@@ -236,17 +236,17 @@ export default function LandingPage() {
                 Translate, manage, review, and export your application content across multiple languages with a developer-first JSON localization workspace.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                 <Link
                   href="/translate"
-                  className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
                 >
                   <span>Open Translator</span>
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
                 <a
                   href="#features"
-                  className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition"
+                  className="inline-flex items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition"
                 >
                   Explore Features
                 </a>
@@ -342,7 +342,7 @@ export default function LandingPage() {
               return (
                 <div
                   key={cap.title}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 min-h-[176px] hover:border-[var(--border-strong)] transition"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 min-h-[176px] hover:-translate-y-0.5 hover:border-[var(--border-strong)] transition-all"
                 >
                   <div className={`flex h-9 w-9 items-center justify-center rounded-md border mb-4 ${cap.color}`}>
                     <Icon className="w-5 h-5" />
@@ -457,7 +457,7 @@ export default function LandingPage() {
               </p>
             </div>
             <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-muted)]">
-              Demo Data Preview
+              Illustrative Demo Data
             </span>
           </div>
 
@@ -563,7 +563,7 @@ export default function LandingPage() {
                 key={faq.q}
                 className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-4"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between text-sm sm:text-base font-medium text-[var(--text-primary)]">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm sm:text-base font-medium text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded">
                   <span>{faq.q}</span>
                   <ChevronDownIcon className="w-4 h-4 text-[var(--text-muted)] transition-transform group-open:rotate-180 shrink-0 ml-4" />
                 </summary>
