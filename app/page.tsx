@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 import {
   GlobeAltIcon,
   ArrowRightIcon,
@@ -155,17 +156,15 @@ export default function LandingPage() {
       <header className="relative z-10 border-b border-white/10 bg-zinc-950/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
-              <GlobeAltIcon className="w-5 h-5" />
-            </div>
+            <img src="/logo.svg" alt="JSON Translator Logo" className="h-8 w-8 rounded-lg shadow-md shadow-indigo-500/20" />
             <span className="text-base font-bold tracking-tight text-white">
               JSON Translator
             </span>
           </Link>
 
           <nav className="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
-            <a href="#features" className="hover:text-white transition">
-              Features
+            <a href="#about" className="hover:text-white transition">
+              About
             </a>
             <a href="#how-it-works" className="hover:text-white transition">
               How It Works
@@ -175,13 +174,16 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <Link
-            href="/translate"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white transition shadow-lg shadow-indigo-500/20"
-          >
-            <span>Open Translator</span>
-            <ArrowRightIcon className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+            <Link
+              href="/translate"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white transition shadow-lg shadow-indigo-500/20"
+            >
+              <span>Open Translator</span>
+              <ArrowRightIcon className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -272,6 +274,18 @@ export default function LandingPage() {
 }`}
               </pre>
             </div>
+          </div>
+        </section>
+
+        {/* About */}
+        <section id="about" className="py-16 border-t border-white/10">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              About JSON Translator Studio
+            </h2>
+            <p className="mt-2 text-sm text-zinc-400 max-w-2xl mx-auto">
+              A developer-focused localization workspace built to translate nested JSON, CSV, and image-extracted text into 40+ languages while keeping your structure intact.
+            </p>
           </div>
         </section>
 

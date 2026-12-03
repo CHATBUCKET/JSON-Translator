@@ -1,0 +1,64 @@
+JSON Translator — Website Overview
+==================================
+
+1. Tech Stack & Project Structure
+---------------------------------
+- Framework: Next.js 15.5.9 (App Router, Turbopack)
+- Language: TypeScript
+- Styling: Tailwind CSS v4 (app/globals.css)
+- Icons: @heroicons/react
+- Notifications: react-hot-toast
+- Fonts: Geist & Geist Mono (next/font/google)
+
+Key Files:
+- app/layout.tsx        : Root layout, SEO/OpenGraph/Twitter metadata, global Toaster
+- app/globals.css       : Tailwind v4 setup + dark/light theme overrides (html.light)
+- app/ThemeToggle.tsx   : Client-side Dark/Light theme toggle persisted in localStorage
+- app/page.tsx          : Landing page (/)
+- app/translate/page.tsx: Main JSON Translator & Localization Studio (/translate)
+- public/logo.svg       : Custom SVG logo (JSON curly braces + globe)
+
+
+2. Routes & Pages
+-----------------
+A. Landing Page (/) — app/page.tsx
+- Navbar: Custom SVG logo, section links (Features, How It Works, FAQ), Dark/Light ThemeToggle, and "Open Translator" CTA (/translate).
+- Hero Section: Headline, description, primary/secondary CTAs, Stats Bar (40+ Languages, 100% Key Preservation, Zero Server Storage, .json Export), and a live side-by-side en.json -> translated_es.json preview.
+- Features Section: 6 feature cards (Dynamic Language Support, Structure Preserved, Upload or Paste JSON, Multi-Sentence Accuracy, Instant Copy & Export, Client-Side Workflow).
+- How It Works: 3-step workflow.
+- Works With Your Stack: Framework cards (Next.js/React, Vue/Nuxt, Node.js/APIs, Mobile/Desktop).
+- Popular Target Languages: Language & ISO code badges.
+- FAQ Section: 4 developer Q&As + bottom CTA to /translate.
+- Footer: Quick links to / and /translate.
+
+B. Translation Studio (/translate) — app/translate/page.tsx
+Two-column layout (Left: Controls & Source Input | Right: Output & Export):
+- Language Selection:
+  - Dynamic language list fetched on mount from https://libretranslate.com/languages (no static data).
+  - Custom searchable dropdown for Target Language.
+  - Custom Language Code text input for any ISO code.
+- Input Methods:
+  - Upload JSON (.json) or CSV (.csv) file.
+  - Upload Image (OCR -> JSON) using https://api.ocr.space/parse/image (parses key:value or line-by-line text into JSON).
+  - Fetch JSON from any public URL (e.g., GitHub raw link).
+  - Manual JSON editor with Format, Minify, Clear, and Load Sample buttons.
+- Translation Engine:
+  - Uses Google Translate gtx endpoint (translate.googleapis.com/translate_a/single).
+  - Recursively translates all string values in nested objects/arrays while preserving keys, numbers, booleans, and structure.
+  - Joins multi-sentence segments cleanly.
+  - Placeholder/variable protection: preserves {{...}}, {...}, %s, and %d tokens during translation.
+  - Live progress percentage and count.
+- Output & Export (Right Section):
+  - Toggle between raw JSON view and editable Key-Value Table view.
+  - One-click Copy JSON to clipboard.
+  - Download JSON (translated_<lang>.json) and Export CSV (translated_<lang>.csv).
+- Batch & History:
+  - Multi-language Batch Export: queue multiple target languages and download all translated JSON files.
+  - Recent Translations History: stores the last 5 translations in localStorage for quick restore.
+- Helpful Tips & Footer below the studio.
+
+
+3. Notes for Review
+-------------------
+- All processing (translation requests, OCR, CSV/JSON parsing, history) runs client-side in the browser with no backend database.
+- Ask the next agent: Based on this overview, what additional features, UX improvements, or edge-case handling would make this website even better?
