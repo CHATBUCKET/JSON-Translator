@@ -41,7 +41,6 @@ import {
 } from "../lib/schemas";
 import AppSidebar, { StudioTab } from "../components/AppSidebar";
 import AppHeader from "../components/AppHeader";
-import DashboardOverview from "../components/DashboardOverview";
 import ReviewPanel from "../components/ReviewPanel";
 import MemoryPanel from "../components/MemoryPanel";
 import BatchPanel from "../components/BatchPanel";
@@ -572,16 +571,6 @@ export default function TranslateStudioPage() {
 
         <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
           <div className={isFullscreen ? "w-full" : "mx-auto max-w-7xl"}>
-            {activeTab === "translator" && (
-              <DashboardOverview
-                totalSourceKeys={totalSourceKeys}
-                targetLangCode={activeLangCode}
-                targetLangName={selectedLangName}
-                reviewEntries={reviewEntries}
-                batchTasks={batchTasks}
-              />
-            )}
-
             {activeTab === "translator" && (
               <div className="grid lg:grid-cols-2 gap-4 items-start">
                 {/* Left Section: Controls & Source Input */}

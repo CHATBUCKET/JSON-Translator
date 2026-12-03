@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #06080f;
-  --bg-secondary: #0c101b;
-  --bg-card: #111726;
-  --bg-elevated: #172033;
-  --border-subtle: rgba(148, 163, 184, 0.12);
-  --border-strong: rgba(148, 163, 184, 0.22);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --bg-primary: #050507;
+  --bg-secondary: #0c0c0f;
+  --bg-card: #111116;
+  --bg-elevated: #1a1a22;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
   --success: #10b981;
-  --warning: #f59e0b;
+  --warning: #fb923c;
   --error: #ef4444;
 }
 
@@ -30,7 +30,7 @@ html.light {
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
   --success: #059669;
-  --warning: #d97706;
+  --warning: #ea580c;
   --error: #dc2626;
 }
 
@@ -89,6 +89,7 @@ html.light .theme-logo {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

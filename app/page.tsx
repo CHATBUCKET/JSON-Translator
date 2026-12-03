@@ -239,7 +239,7 @@ export default function LandingPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/translate"
-                  className="inline-flex items-center gap-2 rounded-md bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
+                  className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
                 >
                   <span>Open Translator</span>
                   <ArrowRightIcon className="w-4 h-4" />
