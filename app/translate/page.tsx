@@ -23,7 +23,6 @@ import {
   TranslationSettings,
   TranslationStatus,
 } from "../lib/types";
-import { dbClear, dbDelete, dbGetAll, dbPut } from "../lib/db";
 import {
   createZipBlob,
   flattenJson,
@@ -113,42 +112,32 @@ export default function TranslateStudioPage() {
   }, [jsonValidation]);
 
   useEffect(() => {
-    dbGetAll<TranslationMemoryEntry>("memory").then((localMem) => {
-      setMemoryEntries(localMem);
-      fetch("/api/memory")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (Array.isArray(d?.entries) && d.entries.length > 0) {
-            setMemoryEntries(d.entries);
-          }
-        })
-        .catch(() => {});
-    });
-    dbGetAll<HistoryProject>("history").then((items) => {
-      setHistoryItems(items.sort((a, b) => Number(b.id) - Number(a.id)).slice(0, 20));
-      fetch("/api/projects")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (Array.isArray(d?.projects) && d.projects.length > 0) {
-            setHistoryItems(d.projects);
-          }
-        })
-        .catch(() => {});
-    });
-    try {
-      const draft = localStorage.getItem("jts_autosave_draft");
-      if (draft) setManualJson(draft);
-      const savedSettings = localStorage.getItem("jts_settings");
-      if (savedSettings) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) });
-    } catch {
-      // ignore
-    }
+    fetch("/api/memory")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.entries)) setMemoryEntries(d.entries);
+      })
+      .catch(() => {});
+
+    fetch("/api/projects")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (Array.isArray(d?.projects)) setHistoryItems(d.projects);
+      })
+      .catch(() => {});
+
+    fetch("/api/settings")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.settings) setSettings({ ...DEFAULT_SETTINGS, ...d.settings });
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
-        localStorage.setItem("jts_autosave_draft", manualJson);
+        // draft autosave disabled
       } catch {
         // ignore
       }
@@ -388,7 +377,6 @@ export default function TranslateStudioPage() {
             setProgress(`Translating: ${pct}% (${done}/${total})`);
           },
           onMemorySave: (entry) => {
-            dbPut("memory", entry);
             fetch("/api/memory", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -420,7 +408,6 @@ export default function TranslateStudioPage() {
         sourceData: jsonValidation.data,
         translatedData: result,
       };
-      await dbPut("history", historyItem);
       fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1043,15 +1030,21 @@ export default function TranslateStudioPage() {
                 <MemoryPanel
                   entries={memoryEntries}
                   onUpdate={(entry) => {
-                    dbPut("memory", entry);
+                    fetch("/api/memory", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify(entry),
+                    }).catch(() => {});
                     setMemoryEntries((prev) => prev.map((m) => (m.id === entry.id ? entry : m)));
                   }}
                   onDelete={(id) => {
-                    dbDelete("memory", id);
+                    fetch(`/api/memory?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(
+                      () => {}
+                    );
                     setMemoryEntries((prev) => prev.filter((m) => m.id !== id));
                   }}
                   onClearAll={() => {
-                    dbClear("memory");
+                    fetch("/api/memory?all=true", { method: "DELETE" }).catch(() => {});
                     setMemoryEntries([]);
                     toast.success("Translation memory cleared");
                   }}
@@ -1105,11 +1098,13 @@ export default function TranslateStudioPage() {
                     toast.success("Project restored!");
                   }}
                   onDelete={(id) => {
-                    dbDelete("history", id);
+                    fetch(`/api/projects?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(
+                      () => {}
+                    );
                     setHistoryItems((prev) => prev.filter((h) => h.id !== id));
                   }}
                   onClearAll={() => {
-                    dbClear("history");
+                    fetch("/api/projects?all=true", { method: "DELETE" }).catch(() => {});
                     setHistoryItems([]);
                     toast.success("History cleared");
                   }}
@@ -1126,15 +1121,15 @@ export default function TranslateStudioPage() {
                       return;
                     }
                     setSettings(parsed.data);
-                    try {
-                      localStorage.setItem("jts_settings", JSON.stringify(parsed.data));
-                    } catch {
-                      // ignore
-                    }
+                    fetch("/api/settings", {
+                      method: "PATCH",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify(parsed.data),
+                    }).catch(() => {});
                   }}
                   onReset={() => {
                     setSettings(DEFAULT_SETTINGS);
-                    localStorage.removeItem("jts_settings");
+                    fetch("/api/settings", { method: "DELETE" }).catch(() => {});
                     toast.success("Settings reset to defaults");
                   }}
                 />
