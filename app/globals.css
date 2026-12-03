@@ -10,8 +10,8 @@
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
+  --accent: #06b6d4;
+  --accent-hover: #0891b2;
   --success: #10b981;
   --warning: #fb923c;
   --error: #ef4444;
@@ -27,8 +27,8 @@ html.light {
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #0891b2;
+  --accent-hover: #0e7490;
   --success: #059669;
   --warning: #ea580c;
   --error: #dc2626;
