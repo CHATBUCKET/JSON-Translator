@@ -6,6 +6,7 @@ export type PlanConfig = {
   price: string;
   priceInr: number;
   perKeyInr: number;
+  perCharInr: number;
   maxKeys: number;
   maxBatchLanguages: number;
   cloudSync: boolean;
@@ -18,6 +19,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
     price: "₹0",
     priceInr: 0,
     perKeyInr: 1,
+    perCharInr: 0.02,
     maxKeys: 50,
     maxBatchLanguages: 2,
     cloudSync: false,
@@ -28,6 +30,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
     price: "₹999/mo",
     priceInr: 999,
     perKeyInr: 0.5,
+    perCharInr: 0.01,
     maxKeys: 500,
     maxBatchLanguages: 15,
     cloudSync: true,
@@ -38,6 +41,7 @@ export const PLANS: Record<PlanId, PlanConfig> = {
     price: "₹2,999/mo",
     priceInr: 2999,
     perKeyInr: 0.25,
+    perCharInr: 0.005,
     maxKeys: 5000,
     maxBatchLanguages: 50,
     cloudSync: true,

@@ -30,7 +30,7 @@ import {
   sortJsonKeys,
   validateJsonWithPosition,
 } from "../lib/jsonUtils";
-import { DEFAULT_SETTINGS, translateJsonObject } from "../lib/translator";
+import { DEFAULT_SETTINGS, translateJsonObject, translateTextWithRetry } from "../lib/translator";
 import { getPlanConfig, PlanConfig } from "../lib/plans";
 import {
   fileUploadSchema,
@@ -59,6 +59,8 @@ const TAB_TITLES: Record<StudioTab, string> = {
 
 export default function TranslateStudioPage() {
   const [activeTab, setActiveTab] = useState<StudioTab>("translator");
+  const [inputMode, setInputMode] = useState<"json" | "text">("json");
+  const [translatedText, setTranslatedText] = useState("");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currentFileName, setCurrentFileName] = useState("untitled.json");
@@ -358,6 +360,43 @@ export default function TranslateStudioPage() {
   };
 
   const handleManualTranslate = async () => {
+    if (inputMode === "text") {
+      if (!manualJson.trim()) {
+        toast.error("Please enter some text to translate.");
+        return;
+      }
+      const langCheck = languageCodeSchema.safeParse(activeLangCode);
+      if (!langCheck.success) {
+        toast.error(langCheck.error.issues[0]?.message || "Invalid target language code.");
+        return;
+      }
+      setIsTranslating(true);
+      setProgress(`Translating text to ${activeLangCode}...`);
+      try {
+        const result = await translateTextWithRetry(manualJson, activeLangCode);
+        setTranslatedText(result);
+        setProgress("Text translated successfully.");
+        fetch("/api/plan/deduct", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ characters: result.trim().length }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d?.ok) {
+              toast.success(`Deducted ₹${d.deductedInr} • Balance: ₹${d.balanceInr}`);
+            }
+          })
+          .catch(() => {});
+      } catch {
+        setProgress("Translation failed.");
+        toast.error("Translation failed. Please try again.");
+      } finally {
+        setIsTranslating(false);
+      }
+      return;
+    }
+
     const jsonCheck = manualJsonSchema.safeParse(manualJson);
     if (!jsonCheck.success) {
       toast.error(jsonCheck.error.issues[0]?.message || "Invalid JSON.");
@@ -436,12 +475,14 @@ export default function TranslateStudioPage() {
       }).catch(() => {});
       setHistoryItems((prev) => [historyItem, ...prev].slice(0, 20));
 
-      const successfulKeys = Math.max(0, total - failedCount);
-      if (successfulKeys > 0) {
+      const totalChars = entries
+        .filter((e) => e.status !== "failed")
+        .reduce((sum, e) => sum + e.translated.length, 0);
+      if (totalChars > 0) {
         fetch("/api/plan/deduct", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ translatedKeys: successfulKeys }),
+          body: JSON.stringify({ characters: totalChars }),
         })
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
@@ -773,7 +814,28 @@ export default function TranslateStudioPage() {
                     </div>
                   </div>
 
-                  <div className="grid lg:grid-cols-2 gap-4 items-start">
+                  {/* Mode Toggle: JSON vs Plain Text */}
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-medium text-[var(--text-muted)]">Mode:</span>
+                  <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5">
+                    {(["json", "text"] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setInputMode(m)}
+                        className={`px-3 py-1 text-xs font-medium rounded transition cursor-pointer ${
+                          inputMode === m
+                            ? "bg-[var(--accent)] text-white"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        }`}
+                      >
+                        {m === "json" ? "JSON" : "Plain Text"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid lg:grid-cols-2 gap-4 items-start">
                     {/* Left Section: Source Input */}
                     <div className="flex flex-col gap-3">
 
@@ -872,7 +934,7 @@ export default function TranslateStudioPage() {
                           placeholder='{\n  "greeting": "Hello {{name}}"\n}'
                           className="w-full h-[380px] bg-transparent text-[var(--text-primary)] placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
                         />
-                        {!jsonValidation.valid && (
+                        {inputMode === "json" && !jsonValidation.valid && (
                           <div className="border-t border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-[11px] text-rose-500 font-mono">
                             Syntax Error
                             {jsonValidation.line
@@ -958,8 +1020,18 @@ export default function TranslateStudioPage() {
 
                         {outputView === "json" && (
                           <textarea
-                            value={translatedData ? JSON.stringify(translatedData, null, 2) : ""}
-                            placeholder="Translated JSON will appear here..."
+                            value={
+                              inputMode === "text"
+                                ? translatedText
+                                : translatedData
+                                ? JSON.stringify(translatedData, null, 2)
+                                : ""
+                            }
+                            placeholder={
+                              inputMode === "text"
+                                ? "Translated text will appear here..."
+                                : "Translated JSON will appear here..."
+                            }
                             readOnly
                             className="w-full h-[380px] bg-transparent text-emerald-500 placeholder-[var(--text-muted)] p-3.5 font-mono text-xs leading-relaxed outline-none resize-none"
                           />
