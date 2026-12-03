@@ -172,7 +172,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans scroll-smooth">
       {/* Section 1: Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-14">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 sm:px-8 h-16">
           <Link href="/" className="flex items-center gap-2.5">
             <img src="/logo.svg" alt="JSON Translator Studio" className="h-7 w-7 rounded-md" />
             <span className="text-sm font-semibold tracking-tight">JSON Translator Studio</span>
@@ -206,42 +206,42 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+      <main className="mx-auto max-w-[1200px] px-5 sm:px-8">
         {/* Section 2: Hero Section */}
-        <section className="py-14 sm:py-20">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] mb-5">
-                <CodeBracketIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+        <section className="py-16 sm:py-24">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-5">
+              <div className="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] mb-5">
+                <CodeBracketIcon className="w-4 h-4 text-[var(--accent)]" />
                 <span>Developer-First Localization</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight leading-[1.1]">
                 Localize Your JSON.
                 <br />
                 Build for the World.
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
+              <p className="mt-5 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
                 Translate, manage, review, and export your application content across multiple languages with a developer-first JSON localization workspace.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/translate"
-                  className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-5 py-2.5 text-sm font-medium text-white transition"
+                  className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition"
                 >
                   <span>Open Translator</span>
                   <ArrowRightIcon className="w-4 h-4" />
                 </Link>
                 <a
                   href="#features"
-                  className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition"
+                  className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition"
                 >
                   Explore Features
                 </a>
               </div>
 
-              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
+              <div className="mt-8 grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-[var(--text-secondary)]">
                 {[
                   "JSON-first workflow",
                   "Multiple languages",
@@ -249,7 +249,7 @@ export default function LandingPage() {
                   "Batch localization",
                 ].map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5">
-                    <CheckCircleIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
                     {item}
                   </span>
                 ))}
@@ -257,30 +257,30 @@ export default function LandingPage() {
             </div>
 
             {/* Realistic Product UI Preview */}
-            <div className="lg:col-span-6 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 text-[11px]">
+            <div className="lg:col-span-7 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden shadow-xl">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-xs">
                 <div className="flex items-center gap-2">
-                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-medium">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 font-medium">
                     English (en)
                   </span>
                   <span className="text-[var(--text-muted)]">→</span>
-                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-medium text-[var(--accent)]">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 font-medium text-[var(--accent)]">
                     Spanish (es)
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-500 font-medium">Translated (100%)</span>
-                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1">
                     Copy
                   </span>
-                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1">
                     Export
                   </span>
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
-                <pre className="p-3.5 text-[11px] font-mono text-[var(--text-primary)] leading-relaxed overflow-x-auto">
+                <pre className="p-4 sm:p-5 text-xs font-mono text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap break-words">
 {`{
   "welcome": "Welcome to our application",
   "dashboard": {
@@ -293,7 +293,7 @@ export default function LandingPage() {
   }
 }`}
                 </pre>
-                <pre className="p-3.5 text-[11px] font-mono text-emerald-500 leading-relaxed overflow-x-auto">
+                <pre className="p-4 sm:p-5 text-xs font-mono text-emerald-500 leading-relaxed whitespace-pre-wrap break-words">
 {`{
   "welcome": "Bienvenido a nuestra aplicación",
   "dashboard": {
@@ -307,7 +307,7 @@ export default function LandingPage() {
 }`}
                 </pre>
               </div>
-              <div className="h-1 w-full bg-[var(--bg-secondary)]">
+              <div className="h-1.5 w-full bg-[var(--bg-secondary)]">
                 <div className="h-full w-full bg-emerald-500" />
               </div>
             </div>
@@ -325,19 +325,19 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {capabilities.map((cap) => {
               const Icon = cap.icon;
               return (
                 <div
                   key={cap.title}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 hover:border-[var(--border-strong)] transition"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 min-h-[176px] hover:border-[var(--border-strong)] transition"
                 >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--accent)] mb-3.5">
-                    <Icon className="w-4 h-4" />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--accent)] mb-4">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">{cap.title}</h3>
-                  <ul className="mt-2 space-y-1 text-xs text-[var(--text-secondary)]">
+                  <h3 className="text-base font-semibold text-[var(--text-primary)]">{cap.title}</h3>
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
                     {cap.points.map((pt) => (
                       <li key={pt}>• {pt}</li>
                     ))}
@@ -546,17 +546,17 @@ export default function LandingPage() {
             </h2>
           </div>
 
-          <div className="space-y-2.5 max-w-3xl">
+          <div className="space-y-3 max-w-4xl">
             {faqs.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3"
+                className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-5 py-4"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-[var(--text-primary)]">
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm sm:text-base font-medium text-[var(--text-primary)]">
                   <span>{faq.q}</span>
-                  <ChevronDownIcon className="w-4 h-4 text-[var(--text-muted)] transition-transform group-open:rotate-180" />
+                  <ChevronDownIcon className="w-4 h-4 text-[var(--text-muted)] transition-transform group-open:rotate-180 shrink-0 ml-4" />
                 </summary>
-                <p className="mt-2.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
                   {faq.a}
                 </p>
               </details>
@@ -585,8 +585,8 @@ export default function LandingPage() {
       </main>
 
       {/* Section 11: Footer */}
-      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-10">
+        <div className="mx-auto flex max-w-[1200px] flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2.5">
             <img src="/logo.svg" alt="JSON Translator Studio" className="h-6 w-6 rounded" />
             <div>
