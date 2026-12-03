@@ -31,6 +31,7 @@ import {
   validateJsonWithPosition,
 } from "../lib/jsonUtils";
 import { DEFAULT_SETTINGS, translateJsonObject } from "../lib/translator";
+import { getPlanConfig, PlanConfig } from "../lib/plans";
 import {
   fileUploadSchema,
   jsonUrlSchema,
@@ -82,6 +83,7 @@ export default function TranslateStudioPage() {
   const [memoryEntries, setMemoryEntries] = useState<TranslationMemoryEntry[]>([]);
   const [historyItems, setHistoryItems] = useState<HistoryProject[]>([]);
   const [settings, setSettings] = useState<TranslationSettings>(DEFAULT_SETTINGS);
+  const [planLimits, setPlanLimits] = useState<PlanConfig>(() => getPlanConfig("starter"));
 
   const [batchTasks, setBatchTasks] = useState<BatchLanguageTask[]>([]);
   const [isBatchRunning, setIsBatchRunning] = useState(false);
@@ -112,6 +114,12 @@ export default function TranslateStudioPage() {
   }, [jsonValidation]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab") as StudioTab | null;
+    if (tab && tab in TAB_TITLES) {
+      setActiveTab(tab);
+    }
+
     fetch("/api/memory")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
@@ -130,6 +138,13 @@ export default function TranslateStudioPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.settings) setSettings({ ...DEFAULT_SETTINGS, ...d.settings });
+      })
+      .catch(() => {});
+
+    fetch("/api/plan")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.limits) setPlanLimits(d.limits);
       })
       .catch(() => {});
   }, []);
@@ -357,6 +372,12 @@ export default function TranslateStudioPage() {
       toast.error(jsonValidation.error || "Invalid JSON syntax.");
       return;
     }
+    if (totalSourceKeys > planLimits.maxKeys) {
+      toast.error(
+        `Your ${planLimits.name} plan supports up to ${planLimits.maxKeys} keys. Upgrade in Dashboard for more.`
+      );
+      return;
+    }
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -414,6 +435,22 @@ export default function TranslateStudioPage() {
         body: JSON.stringify({ ...historyItem, fileName: currentFileName }),
       }).catch(() => {});
       setHistoryItems((prev) => [historyItem, ...prev].slice(0, 20));
+
+      const successfulKeys = Math.max(0, total - failedCount);
+      if (successfulKeys > 0) {
+        fetch("/api/plan/deduct", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ translatedKeys: successfulKeys }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d?.ok) {
+              toast.success(`Deducted ₹${d.deductedInr} • Balance: ₹${d.balanceInr}`);
+            }
+          })
+          .catch(() => {});
+      }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setProgress("Translation cancelled.");

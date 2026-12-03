@@ -40,7 +40,7 @@ export default function LoginPage() {
         return;
       }
       toast.success("Signed in!");
-      router.push("/translate");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       toast.error("Network error. Please try again.");

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bars3Icon, ArrowLeftIcon, Cog6ToothIcon, ArrowRightOnRectangleIcon, UserCircleIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, ArrowLeftIcon, ArrowRightOnRectangleIcon, UserCircleIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import ThemeToggle from "../ThemeToggle";
 
@@ -47,14 +47,6 @@ export default function AppHeader({
       </div>
 
       <div className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          title="Translation Settings"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-        >
-          <Cog6ToothIcon className="w-4 h-4" />
-        </button>
         <ThemeToggle />
         <Link
           href="/profile"

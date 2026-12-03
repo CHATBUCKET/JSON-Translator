@@ -8,7 +8,7 @@ import {
 } from "./app/lib/auth";
 
 const AUTH_PAGES = ["/login", "/register", "/forgot-password", "/reset-password"];
-const PROTECTED_PAGES = ["/translate", "/profile"];
+const PROTECTED_PAGES = ["/translate", "/profile", "/dashboard", "/billing"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -29,7 +29,7 @@ export async function middleware(req: NextRequest) {
   const isProtectedPage = PROTECTED_PAGES.some((p) => pathname.startsWith(p));
 
   if (isAuthPage && user) {
-    const res = NextResponse.redirect(new URL("/translate", req.url));
+    const res = NextResponse.redirect(new URL("/dashboard", req.url));
     if (newAccessToken) {
       res.cookies.set(ACCESS_COOKIE, newAccessToken, {
         httpOnly: true,
@@ -65,6 +65,8 @@ export const config = {
   matcher: [
     "/translate/:path*",
     "/profile/:path*",
+    "/dashboard/:path*",
+    "/billing/:path*",
     "/login",
     "/register",
     "/forgot-password",

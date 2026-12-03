@@ -8,12 +8,23 @@ export interface LoginHistoryEntry {
   ip: string;
 }
 
+export interface BillingEntry {
+  id: string;
+  plan: string;
+  amountInr: number;
+  date: Date;
+  status: "paid";
+}
+
 export interface UserDocument {
   _id?: ObjectId;
   name: string;
   email: string;
   passwordHash: string;
   role: UserRole;
+  plan?: "starter" | "pro" | "team";
+  balanceInr?: number;
+  billingHistory?: BillingEntry[];
   avatarUrl?: string;
   loginHistory?: LoginHistoryEntry[];
   createdAt: Date;

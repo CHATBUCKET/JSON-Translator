@@ -42,7 +42,7 @@ export default function RegisterPage() {
         return;
       }
       toast.success("Account created!");
-      router.push("/translate");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       toast.error("Network error. Please try again.");

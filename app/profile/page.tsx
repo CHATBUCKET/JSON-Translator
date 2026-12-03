@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { z } from "zod";
 import toast from "react-hot-toast";
-import { ArrowLeftIcon, UserCircleIcon, PhotoIcon } from "@heroicons/react/24/outline";
-import Logo from "../components/Logo";
-import ThemeToggle from "../ThemeToggle";
+import { UserCircleIcon, PhotoIcon } from "@heroicons/react/24/outline";
+import AppShell from "../components/AppShell";
 
 type LoginHistoryItem = {
   timestamp: string;
@@ -107,24 +106,8 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex flex-col">
-      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center">
-          <Logo className="h-10 w-auto" />
-        </Link>
-        <div className="flex items-center gap-2.5">
-          <ThemeToggle />
-          <Link
-            href="/translate"
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition"
-          >
-            <ArrowLeftIcon className="w-3.5 h-3.5" />
-            <span>Back to Studio</span>
-          </Link>
-        </div>
-      </header>
-
-      <main className="flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 py-10 space-y-6">
+    <AppShell title="User Profile" currentRoute="profile">
+      <div className="mx-auto w-full max-w-4xl space-y-6">
         <div>
           <h1 className="text-2xl font-semibold">User Profile &amp; Security</h1>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -282,7 +265,7 @@ export default function ProfilePage() {
             </div>
           </>
         )}
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

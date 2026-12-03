@@ -136,7 +136,7 @@ const safeguards = [
 const plans = [
   {
     name: "Starter",
-    price: "$0",
+    price: "₹0",
     period: "forever",
     description: "For individual developers translating small JSON files.",
     features: [
@@ -150,7 +150,7 @@ const plans = [
   },
   {
     name: "Pro Studio",
-    price: "$12",
+    price: "₹999",
     period: "/ month",
     description: "For shipping multi-language apps with cloud sync.",
     features: [
@@ -165,7 +165,7 @@ const plans = [
   },
   {
     name: "Team",
-    price: "$39",
+    price: "₹2,999",
     period: "/ month",
     description: "For growing engineering teams & shared localization.",
     features: [
