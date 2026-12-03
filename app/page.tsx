@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
+import Logo from "./components/Logo";
 import {
   ArrowRightIcon,
   LanguageIcon,
@@ -182,9 +183,8 @@ export default function LandingPage() {
       {/* Section 1: Navigation Bar */}
       <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 sm:px-8 h-16">
-          <Link href="/" className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="JSON Translator Studio" className="h-7 w-7 rounded-md" />
-            <span className="text-sm font-semibold tracking-tight">JSON Translator Studio</span>
+          <Link href="/" className="flex items-center">
+            <Logo className="h-12 w-auto" />
           </Link>
 
           <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 text-xs font-medium text-[var(--text-secondary)]">

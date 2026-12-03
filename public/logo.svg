@@ -1,26 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+  <title id="title">JSON Translator Studio</title>
+  <desc id="desc">A modern developer logo combining JSON braces, a globe, and translation symbols.</desc>
   <defs>
-    <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366F1" />
-      <stop offset="100%" stop-color="#8B5CF6" />
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#38BDF8"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#logoGrad)" />
-  <path
-    d="M22 18C18.686 18 17 19.686 17 23V27.5C17 29.5 15.5 31 13.5 32C15.5 33 17 34.5 17 36.5V41C17 44.314 18.686 46 22 46"
-    stroke="white"
-    stroke-width="3.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M42 18C45.314 18 47 19.686 47 23V27.5C47 29.5 48.5 31 50.5 32C48.5 33 47 34.5 47 36.5V41C47 44.314 45.314 46 42 46"
-    stroke="white"
-    stroke-width="3.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <circle cx="32" cy="32" r="8" stroke="white" stroke-width="2.75" />
-  <ellipse cx="32" cy="32" rx="3.5" ry="8" stroke="white" stroke-width="2" />
-  <line x1="24.5" y1="32" x2="39.5" y2="32" stroke="white" stroke-width="2" />
+  <g transform="translate(24 20)">
+    <path d="M77 12H57C40 12 31 22 31 40V75C31 91 24 99 10 103C24 107 31 115 31 131V166C31 184 40 194 57 194H77" fill="none" stroke="url(#brand)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M157 12H177C194 12 203 22 203 40V75C203 91 210 99 224 103C210 107 203 115 203 131V166C203 184 194 194 177 194H157" fill="none" stroke="url(#brand)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="117" cy="103" r="65" fill="none" stroke="#E8EAF5" stroke-width="5"/>
+    <path d="M52 103H182M117 38C96 57 86 79 86 103S96 149 117 168M117 38C138 57 148 79 148 103S138 149 117 168" fill="none" stroke="#E8EAF5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M62 75C96 89 138 89 172 75M62 131C96 117 138 117 172 131" fill="none" stroke="#E8EAF5" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="53" y="30" width="48" height="42" rx="10" fill="#111827" stroke="url(#brand)" stroke-width="3"/>
+    <text x="77" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">A</text>
+    <rect x="133" y="134" width="48" height="42" rx="10" fill="#111827" stroke="url(#brand)" stroke-width="3"/>
+    <text x="157" y="163" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">文</text>
+    <path d="M100 13C120 -2 148 0 163 16M155 5L166 17L150 20" fill="none" stroke="#A855F7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M135 193C115 207 87 205 72 190M80 201L69 189L85 186" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(290 0)">
+    <text x="0" y="105" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="800" letter-spacing="-3" fill="#F8FAFC">JSON</text>
+    <text x="0" y="166" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="750" letter-spacing="-2" fill="url(#word)">Translator</text>
+    <text x="5" y="207" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="500" letter-spacing="8" fill="#A1A1AA">STUDIO</text>
+  </g>
 </svg>

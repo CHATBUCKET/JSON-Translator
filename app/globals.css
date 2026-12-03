@@ -41,6 +41,11 @@ html.light {
 
 html {
   font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body {
@@ -77,6 +82,10 @@ html.light .text-zinc-500 {
 html.light .border-white\/10,
 html.light .border-white\/5 {
   border-color: var(--border-subtle) !important;
+}
+
+html.light .theme-logo {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

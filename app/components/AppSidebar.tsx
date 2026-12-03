@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Logo from "./Logo";
 import {
   LanguageIcon,
   ClipboardDocumentCheckIcon,
@@ -68,13 +69,8 @@ export default function AppSidebar({
   const content = (
     <div className="flex h-full flex-col bg-[var(--bg-secondary)] border-r border-[var(--border-subtle)]">
       <div className="flex h-14 items-center justify-between px-3 border-b border-[var(--border-subtle)]">
-        <Link href="/" className="flex items-center gap-2.5 overflow-hidden">
-          <img src="/logo.svg" alt="Logo" className="h-7 w-7 shrink-0 rounded-md" />
-          {!collapsed && (
-            <span className="text-sm font-semibold tracking-tight text-[var(--text-primary)] truncate">
-              JSON Studio
-            </span>
-          )}
+        <Link href="/" className="flex items-center overflow-hidden">
+          <Logo className="h-10 w-auto shrink-0" />
         </Link>
         <button
           type="button"
