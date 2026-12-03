@@ -1,175 +1,194 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import {
-  GlobeAltIcon,
   ArrowRightIcon,
-  CodeBracketSquareIcon,
-  BoltIcon,
   LanguageIcon,
+  ClipboardDocumentCheckIcon,
+  CircleStackIcon,
+  BookOpenIcon,
+  ArrowsRightLeftIcon,
+  QueueListIcon,
+  ChevronDownIcon,
+  CheckCircleIcon,
   DocumentArrowUpIcon,
+  ArrowDownTrayIcon,
   ShieldCheckIcon,
-  SparklesIcon,
+  CodeBracketIcon,
 } from "@heroicons/react/24/outline";
 
-const features = [
+const capabilities = [
   {
     icon: LanguageIcon,
-    color: "bg-indigo-500/15 text-indigo-300",
-    title: "Dynamic Language Support",
-    description:
-      "Automatically loads supported languages from the API and lets you enter any custom ISO language code.",
+    title: "JSON Translation",
+    points: [
+      "Translate nested JSON structures.",
+      "Preserve keys and data structure.",
+      "Validate and format JSON.",
+    ],
   },
   {
-    icon: CodeBracketSquareIcon,
-    color: "bg-violet-500/15 text-violet-300",
-    title: "Structure Preserved",
-    description:
-      "Nested objects, arrays, numbers, booleans, and all JSON keys remain untouched—only string values are translated.",
+    icon: ClipboardDocumentCheckIcon,
+    title: "Translation Review",
+    points: [
+      "Review source and translated strings.",
+      "Edit translations inline.",
+      "Track translated, pending, failed, and reviewed entries.",
+    ],
   },
   {
-    icon: DocumentArrowUpIcon,
-    color: "bg-sky-500/15 text-sky-300",
-    title: "Upload or Paste JSON",
-    description:
-      "Drop in an existing .json file or paste raw JSON directly into the editor with instant syntax validation.",
+    icon: CircleStackIcon,
+    title: "Translation Memory",
+    points: [
+      "Reuse previously translated phrases.",
+      "Reduce repeated translation work.",
+      "Manage saved translation entries.",
+    ],
   },
   {
-    icon: SparklesIcon,
-    color: "bg-amber-500/15 text-amber-300",
-    title: "Multi-Sentence Accuracy",
-    description:
-      "Handles multi-sentence strings cleanly without truncating, keeping your UI copy natural and complete.",
+    icon: BookOpenIcon,
+    title: "Glossary Management",
+    points: [
+      "Define preferred translations.",
+      "Protect technical terms and brand names.",
+      "Support language-specific terminology.",
+    ],
   },
   {
-    icon: BoltIcon,
-    color: "bg-emerald-500/15 text-emerald-300",
-    title: "Instant Copy & Export",
-    description:
-      "Copy formatted JSON to your clipboard in one click or download the localized file as translated_<lang>.json.",
+    icon: ArrowsRightLeftIcon,
+    title: "JSON Compare",
+    points: [
+      "Compare source and translated JSON.",
+      "Identify added, removed, and modified keys.",
+      "Detect missing values and structural issues.",
+    ],
   },
   {
-    icon: ShieldCheckIcon,
-    color: "bg-rose-500/15 text-rose-300",
-    title: "Client-Side Workflow",
-    description:
-      "Runs directly in your browser with no account required and no server-side storage of your localization files.",
+    icon: QueueListIcon,
+    title: "Batch Localization",
+    points: [
+      "Translate into multiple languages.",
+      "Monitor individual language progress.",
+      "Export organized locale files in ZIP format.",
+    ],
   },
 ];
 
-const steps = [
+const workflowSteps = [
   {
     step: "01",
-    title: "Upload or Paste JSON",
-    description:
-      "Load your source .json file or paste your localization object into the Source JSON editor.",
+    icon: DocumentArrowUpIcon,
+    title: "Import Your Content",
+    description: "Paste JSON, upload files, or fetch JSON from a public URL.",
   },
   {
     step: "02",
-    title: "Select Target Language",
-    description:
-      "Search and pick a language from the dropdown, or type any custom ISO language code.",
+    icon: LanguageIcon,
+    title: "Translate and Review",
+    description: "Choose your languages, translate content, and review every string.",
   },
   {
     step: "03",
-    title: "Translate & Export",
-    description:
-      "Click Translate JSON, watch live progress, then copy the output or download the .json file.",
+    icon: ArrowDownTrayIcon,
+    title: "Export and Integrate",
+    description: "Download your translated JSON or export multiple locale files.",
   },
 ];
 
-const stats = [
-  { label: "Supported Languages", value: "40+" },
-  { label: "Key Preservation", value: "100%" },
-  { label: "Server Storage", value: "Zero" },
-  { label: "Export Format", value: ".json" },
+const demoLanguages = [
+  { name: "Spanish", code: "es", pct: 100 },
+  { name: "French", code: "fr", pct: 92 },
+  { name: "German", code: "de", pct: 85 },
+  { name: "Japanese", code: "ja", pct: 74 },
 ];
 
-const useCases = [
-  {
-    framework: "Next.js & React",
-    library: "next-intl / react-i18next",
-    description:
-      "Translate your messages/en.json files into multiple locales in seconds without breaking nested namespaces.",
-  },
-  {
-    framework: "Vue & Nuxt",
-    library: "vue-i18n",
-    description:
-      "Keep all component-scoped translation keys intact while localizing UI labels and error messages.",
-  },
-  {
-    framework: "Node.js & APIs",
-    library: "Backend Localization",
-    description:
-      "Localize email templates, notification payloads, and API response messages with zero manual copy-pasting.",
-  },
-  {
-    framework: "Mobile & Desktop",
-    library: "React Native / Electron",
-    description:
-      "Generate ready-to-bundle locale files for iOS, Android, and desktop apps in one workflow.",
-  },
+const techStack = [
+  "JSON",
+  "TypeScript",
+  "JavaScript",
+  "React",
+  "Next.js",
+  "i18next",
+  "next-intl",
 ];
 
-const popularLanguages = [
-  { name: "English", code: "en" },
-  { name: "Spanish", code: "es" },
-  { name: "French", code: "fr" },
-  { name: "German", code: "de" },
-  { name: "Japanese", code: "ja" },
-  { name: "Chinese", code: "zh-CN" },
-  { name: "Arabic", code: "ar" },
-  { name: "Hindi", code: "hi" },
-  { name: "Portuguese", code: "pt" },
-  { name: "Korean", code: "ko" },
-  { name: "Italian", code: "it" },
-  { name: "Russian", code: "ru" },
+const safeguards = [
+  "JSON validation with detailed error locations",
+  "Schema validation",
+  "Request cancellation",
+  "Timeout handling",
+  "Retry and backoff handling",
+  "Protected placeholders and URLs",
+  "Persistent local translation data",
+  "External translation service disclosure",
 ];
 
 const faqs = [
   {
-    q: "Are my JSON keys modified during translation?",
-    a: "No. Only string values are translated. Every key, nested object, array, number, and boolean is preserved exactly as in your source file.",
+    q: "What is JSON Translator Studio?",
+    a: "JSON Translator Studio is a developer-focused web workspace for translating, reviewing, comparing, and exporting JSON localization files across multiple languages.",
   },
   {
-    q: "Can I translate into a language not listed in the dropdown?",
-    a: "Yes. Use the Custom Language Code field to enter any valid ISO language code (for example: haw, ps, or lo).",
+    q: "Can I translate nested JSON objects?",
+    a: "Yes. The translation engine recursively traverses nested objects and arrays while keeping your exact JSON hierarchy intact.",
   },
   {
-    q: "What happens if my JSON has invalid syntax?",
-    a: "The editor validates your JSON before translating and notifies you immediately if there is a syntax error.",
+    q: "Does it preserve JSON keys?",
+    a: "Yes. Only string values are translated. Object keys, numbers, booleans, and null values are never modified.",
   },
   {
-    q: "Is my JSON data stored anywhere?",
-    a: "No. Everything runs in your browser—your files are never saved to a database.",
+    q: "Can I translate multiple languages at once?",
+    a: "Yes. In the Batch Localization tab, you can queue multiple target languages, monitor individual progress, pause/resume, and export all locales as a ZIP archive.",
+  },
+  {
+    q: "What is Translation Memory?",
+    a: "Translation Memory stores previously translated phrases in your browser's IndexedDB so repeated phrases are reused automatically without extra API requests.",
+  },
+  {
+    q: "Can I protect placeholders and URLs?",
+    a: "Yes. Placeholders like {{name}}, {count}, %s, %d, HTML tags, URLs, emails, and custom patterns can be preserved automatically.",
+  },
+  {
+    q: "Can I review translations before exporting?",
+    a: "Yes. The Translation Review tab lets you inspect source and target strings side-by-side, edit inline, revert individual values, and track review status.",
+  },
+  {
+    q: "Does the application support CSV and image uploads?",
+    a: "Yes. You can upload .json and .csv files, or upload images to extract text into JSON using OCR.",
+  },
+  {
+    q: "Where is my translation history stored?",
+    a: "Your last 20 translation projects, along with Translation Memory and Glossary rules, are stored locally in your browser via IndexedDB (with localStorage fallback).",
+  },
+  {
+    q: "Does translation use external APIs?",
+    a: "Yes. Translation requests are sent to Google Translate's public endpoint, language lists are fetched from LibreTranslate, and image OCR uses OCR.space.",
   },
 ];
 
 export default function LandingPage() {
-  return (
-    <div className="relative min-h-screen bg-[#09090b] text-zinc-100 font-sans overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="pointer-events-none fixed -top-40 left-1/2 -translate-x-1/2 h-96 w-[44rem] rounded-full bg-indigo-600/20 blur-[130px]" />
-      <div className="pointer-events-none fixed -bottom-40 right-1/4 h-80 w-96 rounded-full bg-violet-600/15 blur-[130px]" />
+  const currentYear = new Date().getFullYear();
 
-      {/* Navbar */}
-      <header className="relative z-10 border-b border-white/10 bg-zinc-950/60 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-4">
+  return (
+    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans scroll-smooth">
+      {/* Section 1: Navigation Bar */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-14">
           <Link href="/" className="flex items-center gap-2.5">
-            <img src="/logo.svg" alt="JSON Translator Logo" className="h-8 w-8 rounded-lg shadow-md shadow-indigo-500/20" />
-            <span className="text-base font-bold tracking-tight text-white">
-              JSON Translator
-            </span>
+            <img src="/logo.svg" alt="JSON Translator Studio" className="h-7 w-7 rounded-md" />
+            <span className="text-sm font-semibold tracking-tight">JSON Translator Studio</span>
           </Link>
 
-          <nav className="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
-            <a href="#about" className="hover:text-white transition">
-              About
+          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 text-xs font-medium text-[var(--text-secondary)]">
+            <a href="#features" className="hover:text-[var(--text-primary)] transition">
+              Features
             </a>
-            <a href="#how-it-works" className="hover:text-white transition">
+            <a href="#how-it-works" className="hover:text-[var(--text-primary)] transition">
               How It Works
             </a>
-            <a href="#faq" className="hover:text-white transition">
+            <a href="#developer-tools" className="hover:text-[var(--text-primary)] transition">
+              Developer Tools
+            </a>
+            <a href="#faq" className="hover:text-[var(--text-primary)] transition">
               FAQ
             </a>
           </nav>
@@ -178,7 +197,7 @@ export default function LandingPage() {
             <ThemeToggle />
             <Link
               href="/translate"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs sm:text-sm font-semibold text-white transition shadow-lg shadow-indigo-500/20"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
             >
               <span>Open Translator</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -187,135 +206,227 @@ export default function LandingPage() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Hero */}
-        <section className="py-16 sm:py-24 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-300 mb-6">
-            <GlobeAltIcon className="w-4 h-4" />
-            <span>i18n Localization Studio</span>
-          </div>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Section 2: Hero Section */}
+        <section className="py-14 sm:py-20">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)] mb-5">
+                <CodeBracketIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                <span>Developer-First Localization</span>
+              </div>
 
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-r from-white via-zinc-200 to-indigo-300 bg-clip-text text-transparent">
-            Translate JSON Files
-            <br />
-            in Seconds
-          </h1>
-          <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            Effortlessly localize your app&apos;s nested JSON keys into 40+ languages while keeping every key, array, and structure intact.
-          </p>
+              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight">
+                Localize Your JSON.
+                <br />
+                Build for the World.
+              </h1>
+              <p className="mt-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
+                Translate, manage, review, and export your application content across multiple languages with a developer-first JSON localization workspace.
+              </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/translate"
-              className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-indigo-500/25 transition"
-            >
-              <span>Start Translating</span>
-              <ArrowRightIcon className="w-4 h-4" />
-            </Link>
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-6 py-3.5 text-sm sm:text-base font-medium text-zinc-200 transition"
-            >
-              How It Works
-            </a>
-          </div>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/translate"
+                  className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-5 py-2.5 text-sm font-medium text-white transition"
+                >
+                  <span>Open Translator</span>
+                  <ArrowRightIcon className="w-4 h-4" />
+                </Link>
+                <a
+                  href="#features"
+                  className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition"
+                >
+                  Explore Features
+                </a>
+              </div>
 
-          {/* Stats Bar */}
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-white/10 bg-zinc-900/50 px-4 py-3.5 backdrop-blur-xl"
-              >
-                <div className="text-xl sm:text-2xl font-bold text-white">{stat.value}</div>
-                <div className="mt-0.5 text-[11px] uppercase tracking-wider text-zinc-400">
-                  {stat.label}
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
+                {[
+                  "JSON-first workflow",
+                  "Multiple languages",
+                  "Translation memory",
+                  "Batch localization",
+                ].map((item) => (
+                  <span key={item} className="inline-flex items-center gap-1.5">
+                    <CheckCircleIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Realistic Product UI Preview */}
+            <div className="lg:col-span-6 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] overflow-hidden shadow-lg">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 text-[11px]">
+                <div className="flex items-center gap-2">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-medium">
+                    English (en)
+                  </span>
+                  <span className="text-[var(--text-muted)]">→</span>
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-medium text-[var(--accent)]">
+                    Spanish (es)
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-emerald-500 font-medium">Translated (100%)</span>
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5">
+                    Copy
+                  </span>
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5">
+                    Export
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
 
-          {/* Live Example Preview */}
-          <div className="mt-14 grid sm:grid-cols-2 gap-4 text-left max-w-4xl mx-auto">
-            <div className="rounded-2xl border border-white/10 bg-zinc-900/70 overflow-hidden backdrop-blur-xl">
-              <div className="flex items-center justify-between border-b border-white/10 bg-zinc-900/80 px-4 py-2.5">
-                <span className="text-xs font-medium text-zinc-300">Source (English)</span>
-                <span className="text-[11px] font-mono text-zinc-500">en.json</span>
-              </div>
-              <pre className="p-4 text-xs font-mono text-zinc-300 leading-relaxed overflow-x-auto">
+              <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
+                <pre className="p-3.5 text-[11px] font-mono text-[var(--text-primary)] leading-relaxed overflow-x-auto">
 {`{
-  "nav": {
-    "home": "Home",
-    "pricing": "Pricing"
+  "welcome": "Welcome to our application",
+  "dashboard": {
+    "title": "Your Dashboard",
+    "settings": "Settings"
   },
-  "hero": {
-    "title": "Welcome to our app",
-    "cta": "Get Started"
+  "actions": {
+    "save": "Save Changes",
+    "cancel": "Cancel"
   }
 }`}
-              </pre>
-            </div>
-
-            <div className="rounded-2xl border border-emerald-500/20 bg-zinc-900/70 overflow-hidden backdrop-blur-xl">
-              <div className="flex items-center justify-between border-b border-white/10 bg-zinc-900/80 px-4 py-2.5">
-                <span className="text-xs font-medium text-emerald-300">Translated (Spanish)</span>
-                <span className="text-[11px] font-mono text-zinc-500">translated_es.json</span>
-              </div>
-              <pre className="p-4 text-xs font-mono text-emerald-300/90 leading-relaxed overflow-x-auto">
+                </pre>
+                <pre className="p-3.5 text-[11px] font-mono text-emerald-500 leading-relaxed overflow-x-auto">
 {`{
-  "nav": {
-    "home": "Inicio",
-    "pricing": "Precios"
+  "welcome": "Bienvenido a nuestra aplicación",
+  "dashboard": {
+    "title": "Tu Panel",
+    "settings": "Configuración"
   },
-  "hero": {
-    "title": "Bienvenido a nuestra app",
-    "cta": "Comenzar"
+  "actions": {
+    "save": "Guardar Cambios",
+    "cancel": "Cancelar"
   }
 }`}
-              </pre>
+                </pre>
+              </div>
+              <div className="h-1 w-full bg-[var(--bg-secondary)]">
+                <div className="h-full w-full bg-emerald-500" />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* About */}
-        <section id="about" className="py-16 border-t border-white/10">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              About JSON Translator Studio
+        {/* Section 3: Product Capabilities */}
+        <section id="features" className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="mb-10">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              Everything You Need for JSON Localization
             </h2>
-            <p className="mt-2 text-sm text-zinc-400 max-w-2xl mx-auto">
-              A developer-focused localization workspace built to translate nested JSON, CSV, and image-extracted text into 40+ languages while keeping your structure intact.
-            </p>
-          </div>
-        </section>
-
-        {/* Features */}
-        <section id="features" className="py-16 border-t border-white/10">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Built for Developers &amp; Teams
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              Everything you need to localize your JSON files fast and accurately.
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              From your first translation to managing multiple language files, everything lives in one workspace.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {features.map((item) => {
-              const Icon = item.icon;
+            {capabilities.map((cap) => {
+              const Icon = cap.icon;
               return (
                 <div
-                  key={item.title}
-                  className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-xl hover:border-white/20 transition"
+                  key={cap.title}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 hover:border-[var(--border-strong)] transition"
                 >
-                  <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl mb-4 ${item.color}`}
-                  >
-                    <Icon className="w-5 h-5" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--accent)] mb-3.5">
+                    <Icon className="w-4 h-4" />
                   </div>
-                  <h3 className="text-sm font-semibold text-zinc-100">{item.title}</h3>
-                  <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
-                    {item.description}
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">{cap.title}</h3>
+                  <ul className="mt-2 space-y-1 text-xs text-[var(--text-secondary)]">
+                    {cap.points.map((pt) => (
+                      <li key={pt}>• {pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Section 4: Advanced Developer Tools */}
+        <section id="developer-tools" className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="mb-10">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              More Than Just a JSON Translator
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              Built-in developer utilities for editing, inspecting, and managing localization workflows.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+              <h3 className="text-sm font-semibold">JSON Editor</h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Syntax-aware editing, line/column validation errors, format &amp; minify, alphabetical key sorting, and undo/redo.
+              </p>
+              <div className="mt-3 rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2 font-mono text-[11px] text-rose-500">
+                Syntax Error (Line 4, Col 12): Unexpected token
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+              <h3 className="text-sm font-semibold">Flexible JSON Views</h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Switch seamlessly between Raw JSON, Interactive Tree View with path copying, and an Editable Key-Value Table.
+              </p>
+              <div className="mt-3 flex gap-1.5 text-[11px]">
+                <span className="rounded bg-[var(--accent)] px-2.5 py-1 text-white">JSON</span>
+                <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[var(--text-secondary)]">
+                  Tree View
+                </span>
+                <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[var(--text-secondary)]">
+                  Key-Value Table
+                </span>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+              <h3 className="text-sm font-semibold">Smart Translation Controls</h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Configure translation tone, context instructions, placeholder protection, HTML &amp; URL preservation, and ignored JSON paths.
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+              <h3 className="text-sm font-semibold">Localization Management</h3>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Track translation history (up to 20 projects), live progress, multi-language exports, and persistent IndexedDB memory &amp; glossary.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 5: How It Works */}
+        <section id="how-it-works" className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="mb-10">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              From JSON to Localized in Three Steps
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            {workflowSteps.map((s) => {
+              const Icon = s.icon;
+              return (
+                <div
+                  key={s.step}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[11px] font-mono font-semibold text-[var(--accent)]">
+                      STEP {s.step}
+                    </span>
+                    <Icon className="w-4 h-4 text-[var(--text-muted)]" />
+                  </div>
+                  <h3 className="text-sm font-semibold">{s.title}</h3>
+                  <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {s.description}
                   </p>
                 </div>
               );
@@ -323,126 +434,178 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* How It Works */}
-        <section id="how-it-works" className="py-16 border-t border-white/10">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">How It Works</h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              Three simple steps from source file to localized JSON.
-            </p>
+        {/* Section 6: Localization Workflow Preview */}
+        <section className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                Stay in Control of Every Translation
+              </h2>
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                Monitor key completion, review progress, and failed strings in one dashboard.
+              </p>
+            </div>
+            <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[11px] font-mono text-[var(--text-muted)]">
+              Demo Data Preview
+            </span>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-5">
-            {steps.map((s) => (
-              <div
-                key={s.step}
-                className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-xl"
-              >
-                <span className="text-xs font-mono font-semibold text-indigo-400">
-                  STEP {s.step}
-                </span>
-                <h3 className="mt-2 text-base font-semibold text-zinc-100">{s.title}</h3>
-                <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-                  {s.description}
-                </p>
-              </div>
-            ))}
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-5">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              {[
+                { label: "Total JSON Keys", value: "120" },
+                { label: "Translated", value: "106" },
+                { label: "Pending", value: "10" },
+                { label: "Reviewed", value: "84" },
+                { label: "Failed", value: "4" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-2.5"
+                >
+                  <div className="text-[11px] text-[var(--text-muted)]">{stat.label}</div>
+                  <div className="mt-0.5 text-lg font-semibold">{stat.value}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {demoLanguages.map((lang) => (
+                <div key={lang.code} className="space-y-1.5">
+                  <div className="flex justify-between text-xs">
+                    <span className="font-medium">
+                      {lang.name} <span className="font-mono text-[var(--text-muted)]">({lang.code})</span>
+                    </span>
+                    <span className="font-mono text-[var(--text-secondary)]">{lang.pct}%</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-[var(--bg-secondary)] overflow-hidden">
+                    <div
+                      className="h-full bg-[var(--accent)]"
+                      style={{ width: `${lang.pct}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Use Cases */}
-        <section className="py-16 border-t border-white/10">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Works With Your Stack
+        {/* Section 7: Built for Modern Development Workflows */}
+        <section className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              Designed for the Way Developers Work
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              Drop the exported JSON files straight into any modern i18n setup.
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              Compatible with standard JSON and CSV localization workflows across modern stacks.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {useCases.map((uc) => (
-              <div
-                key={uc.framework}
-                className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-xl"
-              >
-                <span className="text-[11px] font-mono text-indigo-300">{uc.library}</span>
-                <h3 className="mt-1.5 text-sm font-semibold text-zinc-100">{uc.framework}</h3>
-                <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-                  {uc.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Popular Languages */}
-        <section className="py-16 border-t border-white/10">
-          <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Popular Target Languages
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400">
-              And many more loaded dynamically—plus custom ISO code support.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
-            {popularLanguages.map((lang) => (
+          <div className="flex flex-wrap gap-2.5">
+            {techStack.map((tech) => (
               <span
-                key={lang.code}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-zinc-900/70 px-3.5 py-1.5 text-xs text-zinc-200"
+                key={tech}
+                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-mono font-medium text-[var(--text-primary)]"
               >
-                <span>{lang.name}</span>
-                <span className="font-mono text-[11px] text-indigo-300">{lang.code}</span>
+                {tech}
               </span>
             ))}
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" className="py-16 border-t border-white/10">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Frequently Asked Questions
+        {/* Section 8: Privacy and Reliability */}
+        <section className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              Built with Reliability in Mind
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
-            {faqs.map((faq) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {safeguards.map((item) => (
               <div
-                key={faq.q}
-                className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-xl"
+                key={item}
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 text-xs text-[var(--text-secondary)] flex items-center gap-2"
               >
-                <h3 className="text-sm font-semibold text-zinc-100">{faq.q}</h3>
-                <p className="mt-2 text-xs text-zinc-400 leading-relaxed">{faq.a}</p>
+                <ShieldCheckIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                <span>{item}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-14 text-center">
+          <p className="mt-5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-xs text-[var(--text-secondary)]">
+            Translation and OCR requests may be processed by external providers depending on your selected service. Review the configured provider before sending sensitive content.
+          </p>
+        </section>
+
+        {/* Section 9: FAQ */}
+        <section id="faq" className="py-16 border-t border-[var(--border-subtle)]">
+          <div className="mb-8">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-2.5 max-w-3xl">
+            {faqs.map((faq) => (
+              <details
+                key={faq.q}
+                className="group rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-[var(--text-primary)]">
+                  <span>{faq.q}</span>
+                  <ChevronDownIcon className="w-4 h-4 text-[var(--text-muted)] transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-2.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 10: Final CTA */}
+        <section className="py-16 border-t border-[var(--border-subtle)] text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+            Your Next Release Can Speak Every Language.
+          </h2>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Bring your JSON localization workflow into one organized workspace.
+          </p>
+          <div className="mt-6">
             <Link
               href="/translate"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition"
+              className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-6 py-2.5 text-sm font-medium text-white transition"
             >
-              <span>Launch JSON Translator</span>
+              <span>Start Translating</span>
               <ArrowRightIcon className="w-4 h-4" />
             </Link>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-zinc-950/60 py-8 mt-8">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-zinc-500">
-          <span>JSON Translator — i18n Localization Studio</span>
-          <div className="flex items-center gap-5">
-            <Link href="/" className="hover:text-zinc-300 transition">
-              Home
-            </Link>
-            <Link href="/translate" className="hover:text-zinc-300 transition">
-              Translator
+      {/* Section 11: Footer */}
+      <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6 text-xs text-[var(--text-muted)]">
+          <div className="flex items-center gap-2.5">
+            <img src="/logo.svg" alt="JSON Translator Studio" className="h-6 w-6 rounded" />
+            <div>
+              <div className="font-medium text-[var(--text-secondary)]">JSON Translator Studio</div>
+              <div>© {currentYear} JSON Translator Studio. Developer-first JSON localization.</div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <a href="#features" className="hover:text-[var(--text-primary)] transition">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-[var(--text-primary)] transition">
+              How It Works
+            </a>
+            <a href="#faq" className="hover:text-[var(--text-primary)] transition">
+              FAQ
+            </a>
+            <Link href="/translate" className="hover:text-[var(--text-primary)] transition">
+              Open Translator
             </Link>
           </div>
         </div>

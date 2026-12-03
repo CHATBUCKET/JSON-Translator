@@ -30,10 +30,10 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="Toggle dark or light theme"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 transition cursor-pointer"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition cursor-pointer"
     >
       {theme === "dark" ? (
-        <SunIcon className="w-4 h-4 text-amber-300" />
+        <SunIcon className="w-4 h-4 text-amber-400" />
       ) : (
         <MoonIcon className="w-4 h-4 text-indigo-600" />
       )}

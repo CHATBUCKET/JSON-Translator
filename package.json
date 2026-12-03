@@ -10,10 +10,15 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
+    "lint": "^1.2.2",
     "next": "15.5.9",
+    "npm": "^11.21.3",
+    "npx": "^10.2.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hot-toast": "^2.6.0",
+    "run": "^2.1.14",
+    "tsc": "^2.0.4",
     "zod": "^3.24.2"
   },
   "devDependencies": {

@@ -13,14 +13,16 @@ export default function SettingsPanel({ settings, onChange, onReset }: Props) {
   return (
     <div className="flex flex-col gap-5">
       {/* Third-Party Data Disclosure */}
-      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 flex items-start gap-3">
-        <ShieldExclamationIcon className="w-5 h-5 text-amber-300 shrink-0 mt-0.5" />
-        <div className="text-xs text-amber-100/90 leading-relaxed">
-          <strong className="font-semibold text-amber-200">External Service Disclosure:</strong>{" "}
+      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 flex items-start gap-3">
+        <ShieldExclamationIcon className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+        <div className="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <strong className="font-semibold text-[var(--text-primary)]">
+            External Service Disclosure:
+          </strong>{" "}
           String values sent for translation are transmitted to Google Translate&apos;s public endpoint
-          (<code className="text-amber-200">translate.googleapis.com</code>), language lists are fetched from{" "}
-          <code className="text-amber-200">libretranslate.com</code>, and uploaded images for OCR are sent to{" "}
-          <code className="text-amber-200">api.ocr.space</code>. Translation Memory, Glossary, and History are stored locally in your browser&apos;s IndexedDB.
+          (<code className="font-mono text-[var(--text-primary)]">translate.googleapis.com</code>), language lists are fetched from{" "}
+          <code className="font-mono text-[var(--text-primary)]">libretranslate.com</code>, and uploaded images for OCR are sent to{" "}
+          <code className="font-mono text-[var(--text-primary)]">api.ocr.space</code>. Translation Memory, Glossary, and History are stored locally in your browser&apos;s IndexedDB.
         </div>
       </div>
 
