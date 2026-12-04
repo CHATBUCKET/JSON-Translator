@@ -79,11 +79,13 @@ function ResetPasswordForm() {
 export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] flex flex-col">
-      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center">
-          <Logo className="h-10 w-auto" />
-        </Link>
-        <ThemeToggle />
+      <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+        <div className="mx-auto flex w-full max-w-[1360px] items-center justify-between px-5 sm:px-8 h-16">
+          <Link href="/" className="flex items-center">
+            <Logo className="h-10 w-auto" />
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="flex-1 flex items-center justify-center px-4 py-12">
