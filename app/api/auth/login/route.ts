@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/app/lib/mongodb";
+import { sendEmail, renderEmailTemplate } from "@/app/lib/email";
 import {
   ACCESS_COOKIE,
   REFRESH_COOKIE,
@@ -62,6 +63,20 @@ export async function POST(req: Request) {
     };
     const accessToken = await signAccessToken(sessionUser);
     const refreshToken = await signRefreshToken(sessionUser);
+
+    const loginTime = new Date().toUTCString();
+    void sendEmail({
+      to: sessionUser.email,
+      subject: "New Sign-In to JSON Translator Studio",
+      text: `Hi ${sessionUser.name},\n\nA new sign-in to your JSON Translator Studio account was detected at ${loginTime}.\n\nIf this was not you, please reset your password immediately.`,
+      html: renderEmailTemplate({
+        badge: "Security Notice",
+        title: "New Sign-In Detected",
+        subtitle: `Signed in as ${sessionUser.email}`,
+        bodyHtml: `<p style="margin:0 0 14px 0;">Hi ${sessionUser.name},</p><p style="margin:0 0 14px 0;">A new sign-in to your <strong style="color:#FFFFFF;">JSON Translator Studio</strong> account was recorded at:</p><div style="background-color:#121C19;border:1px solid #1A2924;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:13px;color:#10B981;">${loginTime}</div>`,
+        footerNote: "If this was not you, please reset your password immediately.",
+      }),
+    });
 
     const res = NextResponse.json({
       user: {

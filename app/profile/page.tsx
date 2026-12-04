@@ -59,13 +59,55 @@ export default function ProfilePage() {
   }, []);
 
   const handleAvatarUpload = (file: File) => {
-    if (file.size > 300 * 1024) {
-      toast.error("Logo image must be under 300KB.");
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select a valid image file.");
       return;
     }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be under 5MB.");
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (e) => {
-      setAvatarUrl((e.target?.result as string) || "");
+      const dataUrl = (e.target?.result as string) || "";
+      const img = new Image();
+      img.onload = async () => {
+        const maxDim = 256;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          setAvatarUrl(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressed = canvas.toDataURL("image/jpeg", 0.85);
+        setAvatarUrl(compressed);
+
+        try {
+          const res = await fetch("/api/profile", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: name || "User", avatarUrl: compressed }),
+          });
+          if (res.ok) {
+            toast.success("Profile image updated!");
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            toast.error(errData.error || "Failed to save profile image.");
+          }
+        } catch {
+          toast.error("Network error while saving image.");
+        }
+      };
+      img.onerror = () => toast.error("Could not load selected image.");
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   };
@@ -153,6 +195,7 @@ export default function ProfilePage() {
                       onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) handleAvatarUpload(file);
+                        e.target.value = "";
                       }}
                       className="hidden"
                     />

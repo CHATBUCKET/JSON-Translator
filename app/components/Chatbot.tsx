@@ -17,9 +17,6 @@ export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [wsReady, setWsReady] = useState(false);
-  const wsRef = useRef<WebSocket | null>(null);
-  const activeBotIdRef = useRef<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -33,55 +30,6 @@ export default function Chatbot() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading, open]);
 
-  useEffect(() => {
-    if (!open || typeof window === "undefined") return;
-    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/chat`);
-    wsRef.current = ws;
-
-    ws.onopen = () => setWsReady(true);
-    ws.onclose = () => setWsReady(false);
-    ws.onerror = () => setWsReady(false);
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        if (data.type === "chunk" && typeof data.text === "string") {
-          const botId = activeBotIdRef.current;
-          if (!botId) return;
-          setMessages((prev) => {
-            const exists = prev.some((m) => m.id === botId);
-            if (!exists) {
-              return [...prev, { id: botId, sender: "bot", text: data.text }];
-            }
-            return prev.map((m) =>
-              m.id === botId ? { ...m, text: m.text + data.text } : m
-            );
-          });
-        } else if (data.type === "done") {
-          activeBotIdRef.current = null;
-          setLoading(false);
-        } else if (data.type === "error") {
-          const botId = activeBotIdRef.current || `${Date.now()}_err`;
-          setMessages((prev) => [
-            ...prev.filter((m) => m.id !== botId),
-            { id: botId, sender: "bot", text: data.error || "Unable to generate a response." },
-          ]);
-          activeBotIdRef.current = null;
-          setLoading(false);
-        }
-      } catch {
-        // ignore
-      }
-    };
-
-    return () => {
-      ws.close();
-      wsRef.current = null;
-      setWsReady(false);
-    };
-  }, [open]);
-
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || loading) return;
@@ -90,13 +38,6 @@ export default function Chatbot() {
     setInput("");
     setLoading(true);
 
-    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-      activeBotIdRef.current = `${Date.now()}_bot`;
-      wsRef.current.send(JSON.stringify({ message: trimmed }));
-      return;
-    }
-
-    // Fallback to HTTP POST /api/chat
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -133,10 +74,6 @@ export default function Chatbot() {
               <span className="text-xs font-semibold text-[var(--text-primary)]">
                 Studio Assistant
               </span>
-              <span
-                title={wsReady ? "Live WebSocket connected" : "HTTP mode"}
-                className={`h-2 w-2 rounded-full ${wsReady ? "bg-emerald-500" : "bg-zinc-500"}`}
-              />
             </div>
             <button
               type="button"
@@ -166,7 +103,7 @@ export default function Chatbot() {
                 </div>
               </div>
             ))}
-            {loading && !activeBotIdRef.current && (
+            {loading && (
               <div className="flex justify-start">
                 <div className="rounded-lg px-3 py-2 bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
                   Thinking...

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/app/lib/mongodb";
 import { hashPassword, ACCESS_COOKIE, REFRESH_COOKIE, signAccessToken, signRefreshToken } from "@/app/lib/auth";
+import { sendEmail, renderEmailTemplate } from "@/app/lib/email";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(80),
@@ -46,6 +47,19 @@ export async function POST(req: Request) {
     };
     const accessToken = await signAccessToken(sessionUser);
     const refreshToken = await signRefreshToken(sessionUser);
+
+    void sendEmail({
+      to: email,
+      subject: "Welcome to JSON Translator Studio",
+      text: `Hi ${name},\n\nYour JSON Translator Studio account has been created successfully.\n\nIf you did not create this account, please contact support.`,
+      html: renderEmailTemplate({
+        badge: "Account Created",
+        title: `Welcome, ${name}`,
+        subtitle: "Your JSON Translator Studio workspace is ready.",
+        bodyHtml: `<p style="margin:0 0 14px 0;">Your account (<strong style="color:#FFFFFF;">${email}</strong>) has been created successfully.</p><p style="margin:0;color:#A7B8B2;">You can now translate nested JSON, preserve ICU/placeholder tokens, and manage localization QA in one studio.</p>`,
+        footerNote: "If you did not create this account, please contact support immediately.",
+      }),
+    });
 
     const res = NextResponse.json({
       user: { id: result.insertedId.toString(), name, email, role: "user" },

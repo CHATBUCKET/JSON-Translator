@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
+import { sendEmail, renderEmailTemplate } from "@/app/lib/email";
 import { z } from "zod";
 import { getUsersCollection } from "@/app/lib/mongoModels";
 
@@ -39,6 +40,24 @@ export async function POST(req: Request) {
     );
 
     const resetUrl = `/reset-password?token=${rawToken}`;
+    const origin = req.headers.get("origin") || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const fullResetUrl = `${origin}${resetUrl}`;
+
+    await sendEmail({
+      to: parsed.data.email,
+      subject: "Reset your JSON Translator Studio password",
+      text: `You requested a password reset.\n\nOpen this link to set a new password (valid for 15 minutes):\n${fullResetUrl}\n\nIf you did not request this, you can safely ignore this email.`,
+      html: renderEmailTemplate({
+        badge: "Password Reset",
+        title: "Reset Your Password",
+        subtitle: "Use the button below to choose a new password.",
+        bodyHtml: `<p style="margin:0 0 14px 0;">We received a request to reset the password for <strong style="color:#FFFFFF;">${parsed.data.email}</strong>.</p><p style="margin:0;color:#A7B8B2;">This link is valid for <strong style="color:#FFFFFF;">15 minutes</strong>. If you did not request a password reset, you can safely ignore this email.</p>`,
+        ctaLabel: "Reset Password",
+        ctaUrl: fullResetUrl,
+        footerNote: "For your security, this password reset link expires in 15 minutes.",
+      }),
+    });
+
     return NextResponse.json({
       ok: true,
       message: "Password reset link generated.",
