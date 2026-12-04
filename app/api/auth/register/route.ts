@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/app/lib/mongodb";
 import { hashPassword, ACCESS_COOKIE, REFRESH_COOKIE, signAccessToken, signRefreshToken } from "@/app/lib/auth";
-import { getNextMonthResetDate } from "@/app/lib/plans";
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(80),
@@ -36,9 +35,6 @@ export async function POST(req: Request) {
       email,
       passwordHash,
       role: "user",
-      plan: "starter",
-      monthlyCharsUsed: 0,
-      usageResetDate: getNextMonthResetDate(),
       createdAt: new Date(),
     });
 

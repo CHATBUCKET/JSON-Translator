@@ -248,9 +248,6 @@ export default async function LandingPage() {
             <a href="#developer-tools" className="hover:text-[var(--text-primary)] transition">
               Developer Tools
             </a>
-            <a href="#plans" className="hover:text-[var(--text-primary)] transition">
-              Plans
-            </a>
             <a href="#faq" className="hover:text-[var(--text-primary)] transition">
               FAQ
             </a>
@@ -609,73 +606,6 @@ export default async function LandingPage() {
           <p className="mt-5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-xs text-[var(--text-secondary)]">
             Translation and OCR requests may be processed by external providers depending on your selected service. Review the configured provider before sending sensitive content.
           </p>
-        </section>
-
-        {/* Section 9: Plans */}
-        <section id="plans" className="py-16 border-t border-[var(--border-subtle)]">
-          <div className="mb-10">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-              Simple, Transparent Plans
-            </h2>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Choose the plan that fits your localization workflow.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {plans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`rounded-lg border p-6 flex flex-col justify-between transition ${
-                  plan.highlighted
-                    ? "border-[var(--accent)] bg-[var(--bg-card)] shadow-sm"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-card)]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-semibold text-[var(--text-primary)]">
-                      {plan.name}
-                    </h3>
-                    {plan.highlighted && (
-                      <span className="rounded bg-[var(--accent)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
-                        Popular
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-3xl font-semibold text-[var(--text-primary)]">
-                      {plan.price}
-                    </span>
-                    <span className="text-xs text-[var(--text-muted)]">{plan.period}</span>
-                  </div>
-                  <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
-                    {plan.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2 text-xs text-[var(--text-secondary)]">
-                    {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-center gap-2">
-                        <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href="/translate"
-                  className={`mt-6 inline-flex items-center justify-center rounded-md px-4 py-2.5 text-xs font-semibold transition ${
-                    plan.highlighted
-                      ? "bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)]"
-                  }`}
-                >
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
         </section>
 
         {/* Section 10: FAQ */}

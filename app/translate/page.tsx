@@ -31,7 +31,6 @@ import {
   validateJsonWithPosition,
 } from "../lib/jsonUtils";
 import { DEFAULT_SETTINGS, translateJsonObject, translateTextWithRetry } from "../lib/translator";
-import { getPlanConfig, PlanConfig } from "../lib/plans";
 import {
   fileUploadSchema,
   jsonUrlSchema,
@@ -85,12 +84,6 @@ export default function TranslateStudioPage() {
   const [memoryEntries, setMemoryEntries] = useState<TranslationMemoryEntry[]>([]);
   const [historyItems, setHistoryItems] = useState<HistoryProject[]>([]);
   const [settings, setSettings] = useState<TranslationSettings>(DEFAULT_SETTINGS);
-  const [planLimits, setPlanLimits] = useState<PlanConfig>(() => getPlanConfig("starter"));
-  const [byokProvider, setByokProvider] = useState<"gemini" | "openai" | "deepl" | null>(null);
-  const [hasByokKey, setHasByokKey] = useState(false);
-  const [byokKeyLast4, setByokKeyLast4] = useState("");
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [upgradeReason, setUpgradeReason] = useState("");
 
   const [batchTasks, setBatchTasks] = useState<BatchLanguageTask[]>([]);
   const [isBatchRunning, setIsBatchRunning] = useState(false);
@@ -132,14 +125,14 @@ export default function TranslateStudioPage() {
       .then((d) => {
         if (Array.isArray(d?.entries)) setMemoryEntries(d.entries);
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetch("/api/projects")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (Array.isArray(d?.projects)) setHistoryItems(d.projects);
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetch("/api/settings")
       .then((r) => (r.ok ? r.json() : null))
@@ -149,14 +142,7 @@ export default function TranslateStudioPage() {
         if (typeof d?.hasByokKey === "boolean") setHasByokKey(d.hasByokKey);
         if (d?.byokKeyLast4) setByokKeyLast4(d.byokKeyLast4);
       })
-      .catch(() => {});
-
-    fetch("/api/plan")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (d?.limits) setPlanLimits(d.limits);
-      })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   useEffect(() => {
@@ -345,11 +331,6 @@ export default function TranslateStudioPage() {
   };
 
   const handleUrlImport = async () => {
-    if (!planLimits.ocrAndUrlEnabled) {
-      setUpgradeReason("URL Import is available on Pro Studio and Team plans.");
-      setShowUpgradeModal(true);
-      return;
-    }
     const urlCheck = jsonUrlSchema.safeParse(jsonUrl);
     if (!urlCheck.success) {
       toast.error(urlCheck.error.issues[0]?.message || "Invalid URL.");
@@ -412,13 +393,6 @@ export default function TranslateStudioPage() {
       toast.error(jsonValidation.error || "Invalid JSON syntax.");
       return;
     }
-    if (totalSourceKeys > planLimits.maxKeys) {
-      setUpgradeReason(
-        `Your ${planLimits.name} plan supports up to ${planLimits.maxKeys} keys per file.`
-      );
-      setShowUpgradeModal(true);
-      return;
-    }
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -443,7 +417,7 @@ export default function TranslateStudioPage() {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(entry),
-            }).catch(() => {});
+            }).catch(() => { });
             setMemoryEntries((prev) => {
               const filtered = prev.filter((m) => m.id !== entry.id);
               return [entry, ...filtered];
@@ -474,7 +448,7 @@ export default function TranslateStudioPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...historyItem, fileName: currentFileName }),
-      }).catch(() => {});
+      }).catch(() => { });
       setHistoryItems((prev) => [historyItem, ...prev].slice(0, 20));
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
@@ -696,8 +670,8 @@ export default function TranslateStudioPage() {
                                         setLangSearch("");
                                       }}
                                       className={`w-full flex items-center justify-between px-3 py-1.5 text-left text-xs transition cursor-pointer ${isSelected
-                                          ? "bg-[var(--accent)]/15 text-[var(--accent)] font-medium"
-                                          : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
+                                        ? "bg-[var(--accent)]/15 text-[var(--accent)] font-medium"
+                                        : "text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
                                         }`}
                                     >
                                       <span>
@@ -799,27 +773,26 @@ export default function TranslateStudioPage() {
                   </div>
 
                   {/* Mode Toggle: JSON vs Plain Text */}
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-[var(--text-muted)]">Mode:</span>
-                  <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5">
-                    {(["json", "text"] as const).map((m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        onClick={() => setInputMode(m)}
-                        className={`px-3 py-1 text-xs font-medium rounded transition cursor-pointer ${
-                          inputMode === m
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-[var(--text-muted)]">Mode:</span>
+                    <div className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] p-0.5">
+                      {(["json", "text"] as const).map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setInputMode(m)}
+                          className={`px-3 py-1 text-xs font-medium rounded transition cursor-pointer ${inputMode === m
                             ? "bg-[var(--accent)] text-white"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                        }`}
-                      >
-                        {m === "json" ? "JSON" : "Plain Text"}
-                      </button>
-                    ))}
+                            }`}
+                        >
+                          {m === "json" ? "JSON" : "Plain Text"}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
 
-                <div className="grid lg:grid-cols-2 gap-4 items-start">
+                  <div className="grid lg:grid-cols-2 gap-4 items-start">
                     {/* Left Section: Source Input */}
                     <div className="flex flex-col gap-3">
 
@@ -971,8 +944,8 @@ export default function TranslateStudioPage() {
                                   type="button"
                                   onClick={() => setOutputView(v)}
                                   className={`px-2 py-0.5 text-[11px] capitalize rounded transition cursor-pointer ${outputView === v
-                                      ? "bg-[var(--accent)] text-white"
-                                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                                    ? "bg-[var(--accent)] text-white"
+                                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                                     }`}
                                 >
                                   {v}
@@ -1008,8 +981,8 @@ export default function TranslateStudioPage() {
                               inputMode === "text"
                                 ? translatedText
                                 : translatedData
-                                ? JSON.stringify(translatedData, null, 2)
-                                : ""
+                                  ? JSON.stringify(translatedData, null, 2)
+                                  : ""
                             }
                             placeholder={
                               inputMode === "text"
@@ -1127,17 +1100,17 @@ export default function TranslateStudioPage() {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify(entry),
-                    }).catch(() => {});
+                    }).catch(() => { });
                     setMemoryEntries((prev) => prev.map((m) => (m.id === entry.id ? entry : m)));
                   }}
                   onDelete={(id) => {
                     fetch(`/api/memory?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(
-                      () => {}
+                      () => { }
                     );
                     setMemoryEntries((prev) => prev.filter((m) => m.id !== id));
                   }}
                   onClearAll={() => {
-                    fetch("/api/memory?all=true", { method: "DELETE" }).catch(() => {});
+                    fetch("/api/memory?all=true", { method: "DELETE" }).catch(() => { });
                     setMemoryEntries([]);
                     toast.success("Translation memory cleared");
                   }}
@@ -1192,12 +1165,12 @@ export default function TranslateStudioPage() {
                   }}
                   onDelete={(id) => {
                     fetch(`/api/projects?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(
-                      () => {}
+                      () => { }
                     );
                     setHistoryItems((prev) => prev.filter((h) => h.id !== id));
                   }}
                   onClearAll={() => {
-                    fetch("/api/projects?all=true", { method: "DELETE" }).catch(() => {});
+                    fetch("/api/projects?all=true", { method: "DELETE" }).catch(() => { });
                     setHistoryItems([]);
                     toast.success("History cleared");
                   }}
@@ -1207,14 +1180,6 @@ export default function TranslateStudioPage() {
               {activeTab === "settings" && (
                 <SettingsPanel
                   settings={settings}
-                  byokProvider={byokProvider}
-                  hasByokKey={hasByokKey}
-                  byokKeyLast4={byokKeyLast4}
-                  onByokUpdated={(info) => {
-                    setByokProvider(info.byokProvider);
-                    setHasByokKey(info.hasByokKey);
-                    setByokKeyLast4(info.byokKeyLast4);
-                  }}
                   onChange={(next) => {
                     const parsed = translationSettingsSchema.safeParse(next);
                     if (!parsed.success) {
@@ -1226,11 +1191,11 @@ export default function TranslateStudioPage() {
                       method: "PATCH",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify(parsed.data),
-                    }).catch(() => {});
+                    }).catch(() => { });
                   }}
                   onReset={() => {
                     setSettings(DEFAULT_SETTINGS);
-                    fetch("/api/settings", { method: "DELETE" }).catch(() => {});
+                    fetch("/api/settings", { method: "DELETE" }).catch(() => { });
                     toast.success("Settings reset to defaults");
                   }}
                 />
@@ -1261,49 +1226,6 @@ export default function TranslateStudioPage() {
           </footer>
         </div>
       </div>
-
-      {/* Upgrade Modal */}
-      {showUpgradeModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-md rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] p-6 shadow-xl">
-            <h3 className="text-base font-semibold text-[var(--text-primary)]">
-              Upgrade to Pro Studio
-            </h3>
-            <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
-              {upgradeReason || "Unlock higher key limits, OCR-to-JSON, URL Import, and 500,000 monthly AI characters."}
-            </p>
-            <div className="mt-5 flex flex-wrap justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowUpgradeModal(false)}
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
-              >
-                Close
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowUpgradeModal(false);
-                  setActiveTab("settings");
-                }}
-                className="rounded-md border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-1.5 text-xs font-medium text-[var(--accent)] cursor-pointer"
-              >
-                Use Free BYOK Key
-              </button>
-              <a
-                href="/billing"
-                className="rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-1.5 text-xs font-semibold text-white"
-              >
-                Upgrade Plan
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

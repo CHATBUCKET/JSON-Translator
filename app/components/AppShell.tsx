@@ -10,7 +10,7 @@ export default function AppShell({
   children,
 }: {
   title: string;
-  currentRoute: "dashboard" | "profile" | "billing";
+  currentRoute: "dashboard" | "profile";
   children: ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(false);

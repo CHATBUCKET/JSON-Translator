@@ -8,7 +8,7 @@ import {
 } from "./app/lib/auth";
 
 const AUTH_PAGES = ["/login", "/register", "/forgot-password", "/reset-password"];
-const PROTECTED_PAGES = ["/profile", "/dashboard", "/billing"];
+const PROTECTED_PAGES = ["/profile", "/dashboard"];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -65,7 +65,6 @@ export const config = {
   matcher: [
     "/profile/:path*",
     "/dashboard/:path*",
-    "/billing/:path*",
     "/login",
     "/register",
     "/forgot-password",

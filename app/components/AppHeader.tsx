@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Bars3Icon, ArrowLeftIcon, ArrowRightOnRectangleIcon, UserCircleIcon } from "@heroicons/react/24/outline";
@@ -20,6 +21,13 @@ export default function AppHeader({
   onOpenSettings,
 }: Props) {
   const router = useRouter();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => setIsAuthenticated(r.ok))
+      .catch(() => setIsAuthenticated(false));
+  }, []);
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -48,21 +56,32 @@ export default function AppHeader({
 
       <div className="flex items-center gap-2">
         <ThemeToggle />
-        <Link
-          href="/profile"
-          title="User Profile"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
-        >
-          <UserCircleIcon className="w-4 h-4" />
-        </Link>
-        <button
-          type="button"
-          onClick={handleLogout}
-          title="Sign Out"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-rose-500 cursor-pointer"
-        >
-          <ArrowRightOnRectangleIcon className="w-4 h-4" />
-        </button>
+        {isAuthenticated ? (
+          <>
+            <Link
+              href="/profile"
+              title="User Profile"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+            >
+              <UserCircleIcon className="w-4 h-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-rose-500 cursor-pointer"
+            >
+              <ArrowRightOnRectangleIcon className="w-4 h-4" />
+            </button>
+          </>
+        ) : (
+          <Link
+            href="/login"
+            className="inline-flex items-center rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3 py-1.5 text-xs font-medium text-white transition"
+          >
+            Sign In
+          </Link>
+        )}
 
       </div>
     </header>

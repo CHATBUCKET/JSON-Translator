@@ -10,7 +10,6 @@ import {
 } from "@heroicons/react/24/outline";
 import AppShell from "../components/AppShell";
 import StatCard from "../components/ui/StatCard";
-import { PLANS, PlanId } from "../lib/plans";
 
 type ProfileData = {
   name: string;
@@ -33,24 +32,18 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<ProfileData | null>(null);
   const [projects, setProjects] = useState<ProjectItem[]>([]);
-  const [currentPlan, setCurrentPlan] = useState<PlanId>("starter");
-  const [monthlyCharsUsed, setMonthlyCharsUsed] = useState(0);
-  const [monthlyCharLimit, setMonthlyCharLimit] = useState(20_000);
-  const [hasByokKey, setHasByokKey] = useState(false);
+  const [memoryCount, setMemoryCount] = useState(0);
 
   useEffect(() => {
     Promise.all([
       fetch("/api/profile").then((r) => (r.ok ? r.json() : null)),
       fetch("/api/projects").then((r) => (r.ok ? r.json() : null)),
-      fetch("/api/plan").then((r) => (r.ok ? r.json() : null)),
+      fetch("/api/memory").then((r) => (r.ok ? r.json() : null)),
     ])
-      .then(([profRes, projRes, planRes]) => {
+      .then(([profRes, projRes, memRes]) => {
         if (profRes?.profile) setProfile(profRes.profile);
         if (Array.isArray(projRes?.projects)) setProjects(projRes.projects);
-        if (planRes?.plan) setCurrentPlan(planRes.plan);
-        if (typeof planRes?.monthlyCharsUsed === "number") setMonthlyCharsUsed(planRes.monthlyCharsUsed);
-        if (typeof planRes?.monthlyCharLimit === "number") setMonthlyCharLimit(planRes.monthlyCharLimit);
-        if (typeof planRes?.hasByokKey === "boolean") setHasByokKey(planRes.hasByokKey);
+        if (Array.isArray(memRes?.entries)) setMemoryCount(memRes.entries.length);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -104,21 +97,13 @@ export default function DashboardPage() {
 
         {/* Live Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <StatCard
-            label="Saved Projects"
-            value={`${projects.length} / ${PLANS[currentPlan].maxSavedProjects >= 1_000_000 ? "∞" : PLANS[currentPlan].maxSavedProjects}`}
-            subtext="Cloud synced"
-          />
+          <StatCard label="Saved Projects" value={projects.length} subtext="Cloud synced" />
           <StatCard label="Strings Translated" value={totalStrings} subtext={`${avgCompletion}% avg completion`} />
+          <StatCard label="Memory Phrases" value={memoryCount} subtext="Cached in MongoDB" />
           <StatCard
-            label="Monthly AI Quota"
-            value={hasByokKey ? "Unlimited" : `${monthlyCharsUsed.toLocaleString()} / ${monthlyCharLimit.toLocaleString()}`}
-            subtext={hasByokKey ? "BYOK Active" : "Characters used"}
-          />
-          <StatCard
-            label="Current Plan"
-            value={PLANS[currentPlan].name}
-            subtext={`Up to ${PLANS[currentPlan].maxKeys} keys / ${PLANS[currentPlan].maxBatchLanguages} batch langs`}
+            label="Recent Logins"
+            value={profile?.loginHistory?.length ?? 0}
+            subtext="Tracked sessions"
           />
         </div>
 

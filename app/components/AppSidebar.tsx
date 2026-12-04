@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -13,7 +14,6 @@ import {
   Cog6ToothIcon,
   HomeIcon,
   UserCircleIcon,
-  CreditCardIcon,
   ArrowRightOnRectangleIcon,
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
@@ -62,7 +62,7 @@ type Props = {
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
-  currentRoute?: "dashboard" | "profile" | "translate" | "billing";
+  currentRoute?: "dashboard" | "profile" | "translate";
 };
 
 export default function AppSidebar({
@@ -75,6 +75,13 @@ export default function AppSidebar({
   currentRoute = "translate",
 }: Props) {
   const router = useRouter();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => setIsAuthenticated(r.ok))
+      .catch(() => setIsAuthenticated(false));
+  }, []);
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -146,20 +153,6 @@ export default function AppSidebar({
                 {!collapsed && <span className="truncate">Profile</span>}
               </Link>
             </li>
-            <li>
-              <Link
-                href="/billing"
-                onClick={onCloseMobile}
-                className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium transition ${
-                  currentRoute === "billing"
-                    ? "bg-[var(--accent)] text-white"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-                }`}
-              >
-                <CreditCardIcon className="w-4 h-4 shrink-0" />
-                {!collapsed && <span className="truncate">Billing</span>}
-              </Link>
-            </li>
           </ul>
         </div>
 
@@ -216,15 +209,26 @@ export default function AppSidebar({
       </nav>
 
       <div className="p-2.5 border-t border-[var(--border-subtle)]">
-        <button
-          type="button"
-          title={collapsed ? "Sign Out" : undefined}
-          onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
-        >
-          <ArrowRightOnRectangleIcon className="w-4 h-4 shrink-0" />
-          {!collapsed && <span className="truncate">Sign Out</span>}
-        </button>
+        {isAuthenticated ? (
+          <button
+            type="button"
+            title={collapsed ? "Sign Out" : undefined}
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
+          >
+            <ArrowRightOnRectangleIcon className="w-4 h-4 shrink-0" />
+            {!collapsed && <span className="truncate">Sign Out</span>}
+          </button>
+        ) : (
+          <Link
+            href="/login"
+            title={collapsed ? "Sign In" : undefined}
+            className="w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium text-[var(--accent)] hover:bg-[var(--bg-elevated)] transition"
+          >
+            <UserCircleIcon className="w-4 h-4 shrink-0" />
+            {!collapsed && <span className="truncate">Sign In</span>}
+          </Link>
+        )}
       </div>
     </div>
   );
