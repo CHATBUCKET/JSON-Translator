@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./components/Logo";
+import LogoutButton from "./components/LogoutButton";
 import { getSessionUser } from "./lib/auth";
 import {
   ArrowRightIcon,
@@ -255,7 +256,9 @@ export default async function LandingPage() {
 
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            {!sessionUser && (
+            {sessionUser ? (
+              <LogoutButton />
+            ) : (
               <Link
                 href="/login"
                 className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition"

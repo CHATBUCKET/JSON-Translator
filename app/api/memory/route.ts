@@ -83,3 +83,57 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Failed to delete memory." }, { status: 500 });
   }
 }
+
+export async function PUT(req: Request) {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const body = await req.json();
+    if (!body.id || !body.sourceText || !body.translatedText) {
+      return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
+    }
+    const db = await getDb();
+    await db.collection("user_memory").replaceOne(
+      { userId: user.userId, entryId: String(body.id) },
+      {
+        userId: user.userId,
+        entryId: String(body.id),
+        sourceLang: String(body.sourceLang || "auto"),
+        targetLang: String(body.targetLang || "en"),
+        sourceText: String(body.sourceText),
+        translatedText: String(body.translatedText),
+        updatedAt: Date.now(),
+      },
+      { upsert: true }
+    );
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("Memory PUT error:", err);
+    return NextResponse.json({ error: "Failed to replace memory." }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: Request) {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const body = await req.json();
+    if (!body.id || typeof body.translatedText !== "string") {
+      return NextResponse.json({ error: "Missing id or translatedText." }, { status: 400 });
+    }
+    const db = await getDb();
+    const result = await db.collection("user_memory").updateOne(
+      { userId: user.userId, entryId: String(body.id) },
+      { $set: { translatedText: body.translatedText, updatedAt: Date.now() } }
+    );
+    if (result.matchedCount === 0) {
+      return NextResponse.json({ error: "Memory entry not found." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("Memory PATCH error:", err);
+    return NextResponse.json({ error: "Failed to update memory." }, { status: 500 });
+  }
+}

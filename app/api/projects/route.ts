@@ -87,3 +87,70 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Failed to delete project." }, { status: 500 });
   }
 }
+
+export async function PUT(req: Request) {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const body = await req.json();
+    const id = String(body.id || "");
+    if (!ObjectId.isValid(id)) {
+      return NextResponse.json({ error: "Invalid project ID." }, { status: 400 });
+    }
+
+    const col = await getUserProjectsCollection();
+    const result = await col.replaceOne(
+      { _id: new ObjectId(id), userId: user.userId },
+      {
+        userId: user.userId,
+        fileName: String(body.fileName || "untitled.json"),
+        sourceLang: String(body.sourceLang || "auto"),
+        targetLang: String(body.targetLang || "en"),
+        sourceData: body.sourceData,
+        translatedData: body.translatedData,
+        completionPercent: Number(body.completionPercent ?? 100),
+        totalStrings: Number(body.totalStrings ?? 0),
+        createdAt: body.createdAt ? new Date(body.createdAt) : new Date(),
+      }
+    );
+    if (result.matchedCount === 0) {
+      return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("Projects PUT error:", err);
+    return NextResponse.json({ error: "Failed to replace project." }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: Request) {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  try {
+    const body = await req.json();
+    const id = String(body.id || "");
+    if (!ObjectId.isValid(id)) {
+      return NextResponse.json({ error: "Invalid project ID." }, { status: 400 });
+    }
+
+    const update: Record<string, unknown> = {};
+    if (body.fileName !== undefined) update.fileName = String(body.fileName);
+    if (body.translatedData !== undefined) update.translatedData = body.translatedData;
+    if (body.completionPercent !== undefined) update.completionPercent = Number(body.completionPercent);
+
+    const col = await getUserProjectsCollection();
+    const result = await col.updateOne(
+      { _id: new ObjectId(id), userId: user.userId },
+      { $set: update }
+    );
+    if (result.matchedCount === 0) {
+      return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("Projects PATCH error:", err);
+    return NextResponse.json({ error: "Failed to update project." }, { status: 500 });
+  }
+}
