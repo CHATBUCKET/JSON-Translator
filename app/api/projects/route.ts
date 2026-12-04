@@ -3,16 +3,21 @@ import { ObjectId } from "mongodb";
 import { getSessionUser } from "@/app/lib/auth";
 import { getUserProjectsCollection } from "@/app/lib/mongoModels";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
+    const page = Math.max(1, Number(req.nextUrl.searchParams.get("page") || 1));
+    const limit = Math.min(50, Math.max(1, Number(req.nextUrl.searchParams.get("limit") || 20)));
+    const skip = (page - 1) * limit;
+
     const col = await getUserProjectsCollection();
     const docs = await col
       .find({ userId: user.userId })
       .sort({ createdAt: -1 })
-      .limit(20)
+      .skip(skip)
+      .limit(limit)
       .toArray();
 
     const projects = docs.map((d) => ({

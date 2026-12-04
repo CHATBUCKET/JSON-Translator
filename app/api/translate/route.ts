@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getSessionUser } from "@/app/lib/auth";
+import { checkRateLimit } from "@/app/lib/rateLimit";
 
 const translateProxySchema = z.object({
   text: z.string().min(1),
@@ -10,6 +11,14 @@ const translateProxySchema = z.object({
 export async function POST(req: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const rl = checkRateLimit(`translate:${user.userId}`, 120, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded. Please slow down." },
+      { status: 429 }
+    );
+  }
 
   try {
     const body = await req.json();

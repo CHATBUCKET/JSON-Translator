@@ -31,6 +31,8 @@ import {
   validateJsonWithPosition,
 } from "../lib/jsonUtils";
 import { DEFAULT_SETTINGS, translateJsonObject, translateTextWithRetry } from "../lib/translator";
+import { exportJsonToFormat, parseFormatToJson, SupportedFormat } from "../lib/formats";
+import { isRtlLanguage } from "../lib/qa";
 import {
   fileUploadSchema,
   jsonUrlSchema,
@@ -138,9 +140,6 @@ export default function TranslateStudioPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.settings) setSettings({ ...DEFAULT_SETTINGS, ...d.settings });
-        if (d?.byokProvider) setByokProvider(d.byokProvider);
-        if (typeof d?.hasByokKey === "boolean") setHasByokKey(d.hasByokKey);
-        if (d?.byokKeyLast4) setByokKeyLast4(d.byokKeyLast4);
       })
       .catch(() => { });
   }, []);
@@ -237,13 +236,13 @@ export default function TranslateStudioPage() {
       reader.onload = (event) => {
         try {
           const text = event.target?.result as string;
-          JSON.parse(text);
-          updateJsonWithUndo(text);
+          const parsed = parseFormatToJson(text, file.name);
+          updateJsonWithUndo(JSON.stringify(parsed, null, 2));
           setCurrentFileName(file.name);
           setTranslatedData(null);
           toast.success(`${file.name} loaded!`);
         } catch {
-          toast.error(`${file.name} is not valid JSON.`);
+          toast.error(`${file.name} could not be parsed.`);
         }
       };
       reader.readAsText(file);
