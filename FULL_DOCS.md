@@ -1,12 +1,13 @@
 # JSON Translator Studio — Full Documentation
 
 ## 1. Overview & Tech Stack
-**JSON Translator Studio** is a developer-focused JSON & Plain Text localization workspace built with:
+**JSON Translator Studio** is a full-stack developer localization workspace built with:
 - **Framework:** Next.js 15.5.9 (App Router, Turbopack)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4 (`app/globals.css`)
 - **Database:** MongoDB (`mongodb` Node.js driver)
 - **Authentication:** `bcryptjs` + `jose` (HS256 Access & Refresh JWT `httpOnly` cookies)
+- **AI Chatbot:** Google Gemini (`gemini-flash-latest`) with Pollinations AI fallback (`POST /api/chat`)
 - **Validation:** Zod (`zod`)
 - **UI & Icons:** `@heroicons/react`, `react-hot-toast`, Geist & Geist Mono fonts
 
@@ -18,6 +19,7 @@ MONGODB_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/?retryWrites
 MONGODB_DB=json_translator_studio
 JWT_SECRET=your-long-random-access-secret
 JWT_REFRESH_SECRET=your-long-random-refresh-secret
+GEMINI_API_KEY=your-gemini-api-key
 ```
 - `.env*.local` is listed in `.gitignore` and untracked from Git.
 - Keep `.env.local` locally for `npm run dev`; add the same variables in **Vercel → Settings → Environment Variables** for production.
@@ -27,8 +29,8 @@ JWT_REFRESH_SECRET=your-long-random-refresh-secret
 ## 3. Routes & Pages
 | Route | File | Access | Description |
 | :--- | :--- | :--- | :--- |
-| `/` | `app/page.tsx` | Public | Landing page with hero preview, capabilities, workflow, demo dashboard, FAQ, and auth-aware CTA (`Sign In` + `Open Translator`). |
-| `/translate` | `app/translate/page.tsx` | Public (Guest or Signed-In) | 6-module Studio: **JSON Translator** (JSON & Plain Text modes, OCR-to-JSON, CSV, URL import, Tree/Table views), **Translation Review**, **Translation Memory**, **Batch Localization** (ZIP export), **Translation History**, and **Settings**. Guests can translate freely without saving data; signed-in users get MongoDB cloud sync. |
+| `/` | `app/page.tsx` | Public | Landing page with hero preview, capabilities, workflow, demo dashboard, FAQ, and auth-aware navbar (`Sign Out` when signed in, `Sign In` for guests). |
+| `/translate` | `app/translate/page.tsx` | Public (Guest or Signed-In) | 6-module Studio: **JSON Translator** (JSON & Plain Text modes, OCR-to-JSON, CSV, YAML, XML, `.strings`, `.po`, `.arb`, URL import, Tree/Table views, RTL support), **Translation Review** (QA checks + Back-Translation), **Translation Memory**, **Batch Localization** (ZIP export), **Translation History**, and **Settings**. |
 | `/login` | `app/login/page.tsx` | Public (redirects to `/dashboard` if signed in) | Sign-in form with Zod validation and password show/hide toggle. |
 | `/register` | `app/register/page.tsx` | Public (redirects to `/dashboard` if signed in) | Sign-up form with Zod validation. |
 | `/forgot-password` | `app/forgot-password/page.tsx` | Public | Generates a 15-minute password reset link. |
@@ -60,12 +62,17 @@ JWT_REFRESH_SECRET=your-long-random-refresh-secret
 ## 6. API Endpoints
 - **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/refresh`, `GET /api/auth/me`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`
 - **Profile:** `GET / PATCH /api/profile`
-- **Studio Data (Signed-In Cloud Sync):** `GET / POST / DELETE /api/projects`, `GET / POST / DELETE /api/memory`, `GET / PATCH / DELETE /api/settings`, `POST /api/translate`
+- **Projects (Full CRUD + Pagination):** `GET` (`?page=1&limit=20`), `POST`, `PUT`, `PATCH`, `DELETE` (`/api/projects`)
+- **Translation Memory (Full CRUD):** `GET`, `POST`, `PUT`, `PATCH`, `DELETE` (`/api/memory`)
+- **Settings:** `GET / PATCH / DELETE /api/settings`
+- **Translation & AI:** `POST /api/translate` (rate-limited at 120 req/min), `POST /api/chat` (Gemini AI Chatbot with Pollinations fallback)
 
 ---
 
-## 7. Theme & Branding
+## 7. Quality Assurance, Formats & Theme
+- **QA Engine (`app/lib/qa.ts`):** Detects missing translations, placeholder mismatches (`{{name}}`, `{count}`, `%s`, `%d`), HTML tag mismatches, untranslated strings, and length outliers (`>2.5x`), plus RTL language detection (`ar`, `he`, `fa`, `ur`, `ps`).
+- **Multi-Format Support (`app/lib/formats.ts`):** Parse & export **JSON**, **CSV**, **YAML**, **Android `strings.xml`**, **iOS `.strings`**, **Gettext `.po`/`.pot`**, and **Flutter `.arb`**.
 - **Themes (`app/globals.css`, `app/ThemeToggle.tsx`):**
   - **Dark (Midnight Emerald):** `#070B0A` primary, `#0D1412` secondary, `#121C19` cards, `#1A2924` elevated, `#10B981` emerald accent.
   - **Light (Soft Mint):** `#F7FAF9` primary, `#EEF5F2` secondary, `#FFFFFF` cards, `#E5F2EC` elevated, `#059669` emerald accent.
-- **Branding:** Inline SVG `<Logo />` (`app/components/Logo.tsx`) and transparent SVG favicon (`app/icon.svg`) with Rose → Orange → Emerald gradients.
+- **Branding:** Inline SVG `<Logo />` (`app/components/Logo.tsx`) and transparent SVG favicon (`app/icon.svg`).
