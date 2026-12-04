@@ -23,7 +23,9 @@ export interface UserDocument {
   passwordHash: string;
   role: UserRole;
   plan?: "starter" | "pro" | "team";
-  balanceInr?: number;
+  monthlyCharsUsed?: number;
+  usageResetDate?: Date;
+  subscriptionId?: string;
   billingHistory?: BillingEntry[];
   avatarUrl?: string;
   loginHistory?: LoginHistoryEntry[];

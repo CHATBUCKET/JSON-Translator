@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getSessionUser } from "@/app/lib/auth";
-import { getUserProjectsCollection } from "@/app/lib/mongoModels";
+import { getUserProjectsCollection, getUsersCollection } from "@/app/lib/mongoModels";
+import { getPlanConfig } from "@/app/lib/plans";
 
 export async function GET() {
   const user = await getSessionUser();
@@ -39,7 +40,23 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
+    const users = await getUsersCollection();
+    const { ObjectId: ObjId } = await import("mongodb");
+    const dbUser = await users.findOne({ _id: new ObjId(user.userId) });
+    const limits = getPlanConfig(dbUser?.plan);
+
     const col = await getUserProjectsCollection();
+    const existingCount = await col.countDocuments({ userId: user.userId });
+    if (existingCount >= limits.maxSavedProjects) {
+      return NextResponse.json(
+        {
+          error: `Your ${limits.name} plan allows up to ${limits.maxSavedProjects} saved projects. Upgrade to Pro Studio for more.`,
+          upgradeRequired: true,
+        },
+        { status: 403 }
+      );
+    }
+
     const result = await col.insertOne({
       userId: user.userId,
       fileName: String(body.fileName || "untitled.json"),

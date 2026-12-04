@@ -1,17 +1,142 @@
 "use client";
 
+import { useState } from "react";
 import { TranslationSettings } from "../lib/types";
-import { ShieldExclamationIcon } from "@heroicons/react/24/outline";
+import { ShieldExclamationIcon, KeyIcon } from "@heroicons/react/24/outline";
+import toast from "react-hot-toast";
 
 type Props = {
   settings: TranslationSettings;
   onChange: (next: TranslationSettings) => void;
   onReset: () => void;
+  byokProvider?: "gemini" | "openai" | "deepl" | null;
+  hasByokKey?: boolean;
+  byokKeyLast4?: string;
+  onByokUpdated?: (info: {
+    byokProvider: "gemini" | "openai" | "deepl" | null;
+    hasByokKey: boolean;
+    byokKeyLast4: string;
+  }) => void;
 };
 
-export default function SettingsPanel({ settings, onChange, onReset }: Props) {
+export default function SettingsPanel({
+  settings,
+  onChange,
+  onReset,
+  byokProvider = "gemini",
+  hasByokKey = false,
+  byokKeyLast4 = "",
+  onByokUpdated,
+}: Props) {
+  const [provider, setProvider] = useState<"gemini" | "openai" | "deepl">(byokProvider || "gemini");
+  const [apiKeyInput, setApiKeyInput] = useState("");
+  const [savingByok, setSavingByok] = useState(false);
+
+  const handleSaveByok = async () => {
+    if (!apiKeyInput.trim()) {
+      toast.error("Enter an API key to save.");
+      return;
+    }
+    setSavingByok(true);
+    try {
+      const res = await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ byokProvider: provider, byokApiKey: apiKeyInput.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error || "Failed to save BYOK key.");
+        return;
+      }
+      setApiKeyInput("");
+      onByokUpdated?.({
+        byokProvider: data.byokProvider,
+        hasByokKey: data.hasByokKey,
+        byokKeyLast4: data.byokKeyLast4,
+      });
+      toast.success("BYOK API key saved! Unlimited translations unlocked.");
+    } catch {
+      toast.error("Network error.");
+    } finally {
+      setSavingByok(false);
+    }
+  };
+
+  const handleRemoveByok = async () => {
+    setSavingByok(true);
+    try {
+      const res = await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ byokProvider: null, byokApiKey: null }),
+      });
+      if (res.ok) {
+        onByokUpdated?.({ byokProvider: null, hasByokKey: false, byokKeyLast4: "" });
+        toast.success("BYOK key removed.");
+      }
+    } finally {
+      setSavingByok(false);
+    }
+  };
   return (
     <div className="flex flex-col gap-5">
+      {/* Bring Your Own API Key (BYOK) */}
+      <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <KeyIcon className="w-4 h-4 text-[var(--accent)]" />
+            <h3 className="text-sm font-semibold">Bring Your Own API Key (BYOK)</h3>
+          </div>
+          {hasByokKey && (
+            <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-mono text-emerald-500">
+              Active ({byokProvider} ••••{byokKeyLast4})
+            </span>
+          )}
+        </div>
+        <p className="text-xs text-[var(--text-secondary)]">
+          Use your own Gemini, OpenAI, or DeepL API key to unlock unlimited translations on any plan. Keys are encrypted server-side.
+        </p>
+        <div className="grid sm:grid-cols-3 gap-3">
+          <select
+            value={provider}
+            onChange={(e) => setProvider(e.target.value as "gemini" | "openai" | "deepl")}
+            className="rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none"
+          >
+            <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+            <option value="openai">OpenAI (gpt-4o-mini)</option>
+            <option value="deepl">DeepL API</option>
+          </select>
+          <input
+            type="password"
+            placeholder={hasByokKey ? `Saved (••••${byokKeyLast4}) — enter new to replace` : "Paste your API key..."}
+            value={apiKeyInput}
+            onChange={(e) => setApiKeyInput(e.target.value)}
+            className="sm:col-span-2 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3 py-2 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={savingByok}
+            onClick={handleSaveByok}
+            className="rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+          >
+            {savingByok ? "Saving..." : "Save BYOK Key"}
+          </button>
+          {hasByokKey && (
+            <button
+              type="button"
+              disabled={savingByok}
+              onClick={handleRemoveByok}
+              className="rounded-md border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-500 cursor-pointer disabled:opacity-50"
+            >
+              Remove Key
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Third-Party Data Disclosure */}
       <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 flex items-start gap-3">
         <ShieldExclamationIcon className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />

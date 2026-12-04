@@ -137,13 +137,14 @@ const plans = [
   {
     name: "Starter",
     price: "₹0",
-    period: "forever",
-    description: "For individual developers translating small JSON files.",
+    period: "/ month",
+    description: "Free JSON & Plain Text translation with 20k monthly AI chars + Unlimited BYOK.",
     features: [
-      "40+ target languages",
-      "JSON, CSV & OCR-to-JSON input",
-      "Placeholder & HTML protection",
-      "Copy & download .json / .csv",
+      "20,000 built-in AI chars / month",
+      "Unlimited translations with BYOK",
+      "Up to 100 keys per JSON file",
+      "Batch export (up to 2 languages)",
+      "Up to 3 saved cloud projects",
     ],
     cta: "Start Free",
     highlighted: false,
@@ -152,13 +153,14 @@ const plans = [
     name: "Pro Studio",
     price: "₹999",
     period: "/ month",
-    description: "For shipping multi-language apps with cloud sync.",
+    description: "For shipping multi-language apps with OCR, URL import, and 500k AI chars.",
     features: [
-      "Everything in Starter",
-      "MongoDB Cloud History (last 20 projects)",
-      "Cloud Translation Memory sync",
-      "Batch Localization & ZIP export",
-      "Translation Review workspace",
+      "500,000 built-in AI chars / month",
+      "Unlimited translations with BYOK",
+      "Up to 1,000 keys per JSON file",
+      "OCR-to-JSON & URL Import unlocked",
+      "Batch ZIP export (up to 15 languages)",
+      "Up to 50 saved cloud projects",
     ],
     cta: "Get Pro Studio",
     highlighted: true,
@@ -167,14 +169,15 @@ const plans = [
     name: "Team",
     price: "₹2,999",
     period: "/ month",
-    description: "For growing engineering teams & shared localization.",
+    description: "For growing engineering teams & high-volume localization.",
     features: [
-      "Everything in Pro Studio",
-      "Shared team Translation Memory",
-      "Higher concurrency & priority queue",
-      "Role-based access control",
+      "5,000,000 built-in AI chars / month",
+      "Unlimited translations with BYOK",
+      "Up to 10,000 keys per JSON file",
+      "Batch ZIP export (up to 50 languages)",
+      "Unlimited saved cloud projects",
     ],
-    cta: "Contact Sales",
+    cta: "Get Team",
     highlighted: false,
   },
 ];
@@ -255,23 +258,21 @@ export default async function LandingPage() {
 
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
-            {sessionUser ? (
-              <Link
-                href="/translate"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
-              >
-                <span>Open Translator</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
-              </Link>
-            ) : (
+            {!sessionUser && (
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
+                className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition"
               >
-                <span>Sign In</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
+                Sign In
               </Link>
             )}
+            <Link
+              href="/translate"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-medium text-white transition"
+            >
+              <span>Open Translator</span>
+              <ArrowRightIcon className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </header>
@@ -315,10 +316,10 @@ export default async function LandingPage() {
 
               <div className="mt-8 grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-[var(--text-secondary)]">
                 {[
-                  "JSON-first workflow",
-                  "Multiple languages",
+                  "Free JSON & Plain Text",
+                  "Bring Your Own Key (BYOK)",
                   "Translation memory",
-                  "Batch localization",
+                  "Batch ZIP localization",
                 ].map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5">
                     <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />

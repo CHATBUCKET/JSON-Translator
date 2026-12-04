@@ -86,6 +86,11 @@ export default function TranslateStudioPage() {
   const [historyItems, setHistoryItems] = useState<HistoryProject[]>([]);
   const [settings, setSettings] = useState<TranslationSettings>(DEFAULT_SETTINGS);
   const [planLimits, setPlanLimits] = useState<PlanConfig>(() => getPlanConfig("starter"));
+  const [byokProvider, setByokProvider] = useState<"gemini" | "openai" | "deepl" | null>(null);
+  const [hasByokKey, setHasByokKey] = useState(false);
+  const [byokKeyLast4, setByokKeyLast4] = useState("");
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [upgradeReason, setUpgradeReason] = useState("");
 
   const [batchTasks, setBatchTasks] = useState<BatchLanguageTask[]>([]);
   const [isBatchRunning, setIsBatchRunning] = useState(false);
@@ -140,6 +145,9 @@ export default function TranslateStudioPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.settings) setSettings({ ...DEFAULT_SETTINGS, ...d.settings });
+        if (d?.byokProvider) setByokProvider(d.byokProvider);
+        if (typeof d?.hasByokKey === "boolean") setHasByokKey(d.hasByokKey);
+        if (d?.byokKeyLast4) setByokKeyLast4(d.byokKeyLast4);
       })
       .catch(() => {});
 
@@ -337,6 +345,11 @@ export default function TranslateStudioPage() {
   };
 
   const handleUrlImport = async () => {
+    if (!planLimits.ocrAndUrlEnabled) {
+      setUpgradeReason("URL Import is available on Pro Studio and Team plans.");
+      setShowUpgradeModal(true);
+      return;
+    }
     const urlCheck = jsonUrlSchema.safeParse(jsonUrl);
     if (!urlCheck.success) {
       toast.error(urlCheck.error.issues[0]?.message || "Invalid URL.");
@@ -376,18 +389,6 @@ export default function TranslateStudioPage() {
         const result = await translateTextWithRetry(manualJson, activeLangCode);
         setTranslatedText(result);
         setProgress("Text translated successfully.");
-        fetch("/api/plan/deduct", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ characters: result.trim().length }),
-        })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => {
-            if (d?.ok) {
-              toast.success(`Deducted ₹${d.deductedInr} • Balance: ₹${d.balanceInr}`);
-            }
-          })
-          .catch(() => {});
       } catch {
         setProgress("Translation failed.");
         toast.error("Translation failed. Please try again.");
@@ -412,9 +413,10 @@ export default function TranslateStudioPage() {
       return;
     }
     if (totalSourceKeys > planLimits.maxKeys) {
-      toast.error(
-        `Your ${planLimits.name} plan supports up to ${planLimits.maxKeys} keys. Upgrade in Dashboard for more.`
+      setUpgradeReason(
+        `Your ${planLimits.name} plan supports up to ${planLimits.maxKeys} keys per file.`
       );
+      setShowUpgradeModal(true);
       return;
     }
 
@@ -474,24 +476,6 @@ export default function TranslateStudioPage() {
         body: JSON.stringify({ ...historyItem, fileName: currentFileName }),
       }).catch(() => {});
       setHistoryItems((prev) => [historyItem, ...prev].slice(0, 20));
-
-      const totalChars = entries
-        .filter((e) => e.status !== "failed")
-        .reduce((sum, e) => sum + e.translated.length, 0);
-      if (totalChars > 0) {
-        fetch("/api/plan/deduct", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ characters: totalChars }),
-        })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => {
-            if (d?.ok) {
-              toast.success(`Deducted ₹${d.deductedInr} • Balance: ₹${d.balanceInr}`);
-            }
-          })
-          .catch(() => {});
-      }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setProgress("Translation cancelled.");
@@ -1223,6 +1207,14 @@ export default function TranslateStudioPage() {
               {activeTab === "settings" && (
                 <SettingsPanel
                   settings={settings}
+                  byokProvider={byokProvider}
+                  hasByokKey={hasByokKey}
+                  byokKeyLast4={byokKeyLast4}
+                  onByokUpdated={(info) => {
+                    setByokProvider(info.byokProvider);
+                    setHasByokKey(info.hasByokKey);
+                    setByokKeyLast4(info.byokKeyLast4);
+                  }}
                   onChange={(next) => {
                     const parsed = translationSettingsSchema.safeParse(next);
                     if (!parsed.success) {
@@ -1269,6 +1261,49 @@ export default function TranslateStudioPage() {
           </footer>
         </div>
       </div>
+
+      {/* Upgrade Modal */}
+      {showUpgradeModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+        >
+          <div className="w-full max-w-md rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] p-6 shadow-xl">
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">
+              Upgrade to Pro Studio
+            </h3>
+            <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">
+              {upgradeReason || "Unlock higher key limits, OCR-to-JSON, URL Import, and 500,000 monthly AI characters."}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowUpgradeModal(false)}
+                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowUpgradeModal(false);
+                  setActiveTab("settings");
+                }}
+                className="rounded-md border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-1.5 text-xs font-medium text-[var(--accent)] cursor-pointer"
+              >
+                Use Free BYOK Key
+              </button>
+              <a
+                href="/billing"
+                className="rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-1.5 text-xs font-semibold text-white"
+              >
+                Upgrade Plan
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

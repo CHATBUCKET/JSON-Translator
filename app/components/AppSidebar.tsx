@@ -134,20 +134,6 @@ export default function AppSidebar({
             </li>
             <li>
               <Link
-                href="/translate"
-                onClick={onCloseMobile}
-                className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium transition ${
-                  currentRoute === "translate" && activeTab === "translator"
-                    ? "bg-[var(--accent)] text-white"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]"
-                }`}
-              >
-                <LanguageIcon className="w-4 h-4 shrink-0" />
-                {!collapsed && <span className="truncate">Translate</span>}
-              </Link>
-            </li>
-            <li>
-              <Link
                 href="/profile"
                 onClick={onCloseMobile}
                 className={`w-full flex items-center gap-2.5 rounded-md px-2.5 py-2 text-xs font-medium transition ${

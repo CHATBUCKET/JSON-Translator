@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import Script from "next/script";
 import toast from "react-hot-toast";
-import { CheckCircleIcon, CreditCardIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon, CreditCardIcon, KeyIcon } from "@heroicons/react/24/outline";
 import AppShell from "../components/AppShell";
 import StatCard from "../components/ui/StatCard";
 import { PLANS, PlanId } from "../lib/plans";
@@ -25,19 +26,22 @@ declare global {
 
 export default function BillingPage() {
   const [currentPlan, setCurrentPlan] = useState<PlanId>("starter");
-  const [balanceInr, setBalanceInr] = useState<number>(1500);
+  const [monthlyCharsUsed, setMonthlyCharsUsed] = useState(0);
+  const [monthlyCharLimit, setMonthlyCharLimit] = useState(20_000);
+  const [usageResetDate, setUsageResetDate] = useState<string>("");
+  const [hasByokKey, setHasByokKey] = useState(false);
   const [billingHistory, setBillingHistory] = useState<BillingItem[]>([]);
   const [processing, setProcessing] = useState(false);
-  const [showTopupModal, setShowTopupModal] = useState(false);
-  const [topupAmount, setTopupAmount] = useState("500");
-  const [autoDebit, setAutoDebit] = useState(false);
 
   const loadPlanData = () => {
     fetch("/api/plan")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.plan) setCurrentPlan(d.plan);
-        if (typeof d?.balanceInr === "number") setBalanceInr(d.balanceInr);
+        if (typeof d?.monthlyCharsUsed === "number") setMonthlyCharsUsed(d.monthlyCharsUsed);
+        if (typeof d?.monthlyCharLimit === "number") setMonthlyCharLimit(d.monthlyCharLimit);
+        if (d?.usageResetDate) setUsageResetDate(new Date(d.usageResetDate).toLocaleDateString());
+        if (typeof d?.hasByokKey === "boolean") setHasByokKey(d.hasByokKey);
         if (Array.isArray(d?.billingHistory)) setBillingHistory(d.billingHistory);
       })
       .catch(() => {});
@@ -57,13 +61,13 @@ export default function BillingPage() {
       });
       const orderData = await orderRes.json();
       if (!orderRes.ok) {
-        toast.error(orderData.error || "Could not initiate Razorpay checkout.");
+        toast.error(orderData.error || "Could not initiate checkout.");
         setProcessing(false);
         return;
       }
 
       if (typeof window.Razorpay === "undefined") {
-        toast.error("Razorpay SDK failed to load. Please refresh.");
+        toast.error("Payment SDK failed to load. Please refresh.");
         setProcessing(false);
         return;
       }
@@ -105,63 +109,8 @@ export default function BillingPage() {
     }
   };
 
-  const handleAddBalance = async (amount: number) => {
-    setProcessing(true);
-    try {
-      const orderRes = await fetch("/api/razorpay/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amountInr: amount }),
-      });
-      const orderData = await orderRes.json();
-      if (!orderRes.ok) {
-        toast.error(orderData.error || "Could not initiate payment.");
-        setProcessing(false);
-        return;
-      }
-
-      if (typeof window.Razorpay === "undefined") {
-        toast.error("Payment SDK failed to load. Please refresh.");
-        setProcessing(false);
-        return;
-      }
-
-      const options = {
-        key: orderData.keyId,
-        amount: orderData.order.amount,
-        currency: "INR",
-        name: "JSON Translator Studio",
-        description: `Wallet Top-Up (₹${amount})`,
-        order_id: orderData.order.id,
-        handler: async (response: {
-          razorpay_order_id: string;
-          razorpay_payment_id: string;
-          razorpay_signature: string;
-        }) => {
-          const verifyRes = await fetch("/api/razorpay/verify", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amountInr: amount, ...response }),
-          });
-          const verifyData = await verifyRes.json();
-          if (!verifyRes.ok) {
-            toast.error(verifyData.error || "Payment verification failed.");
-            return;
-          }
-          toast.success(`Added ₹${amount.toLocaleString("en-IN")} to wallet!`);
-          loadPlanData();
-        },
-        theme: { color: "#10B981" },
-      };
-
-      const rzp = new window.Razorpay(options);
-      rzp.open();
-    } catch {
-      toast.error("Payment initialization failed.");
-    } finally {
-      setProcessing(false);
-    }
-  };
+  const quotaPct =
+    monthlyCharLimit > 0 ? Math.min(100, Math.round((monthlyCharsUsed / monthlyCharLimit) * 100)) : 0;
 
   return (
     <AppShell title="Billing & Plans" currentRoute="billing">
@@ -171,52 +120,44 @@ export default function BillingPage() {
         <div className="grid sm:grid-cols-3 gap-3">
           <StatCard label="Current Plan" value={PLANS[currentPlan].name} subtext={PLANS[currentPlan].price} />
           <StatCard
-            label="Remaining Balance"
-            value={`₹${balanceInr.toLocaleString("en-IN")}`}
-            subtext="Used for translation keys"
+            label="Monthly AI Quota"
+            value={hasByokKey ? "Unlimited" : `${monthlyCharsUsed.toLocaleString()} / ${monthlyCharLimit.toLocaleString()}`}
+            subtext={hasByokKey ? "BYOK Active" : `Resets ${usageResetDate || "next month"}`}
           />
           <StatCard
-            label="Key Limit"
+            label="File & Batch Limits"
             value={`${PLANS[currentPlan].maxKeys} keys`}
-            subtext={`₹${PLANS[currentPlan].perKeyInr}/key • ${PLANS[currentPlan].maxBatchLanguages} batch langs`}
+            subtext={`${PLANS[currentPlan].maxBatchLanguages} batch langs • ${PLANS[currentPlan].ocrAndUrlEnabled ? "OCR & URL enabled" : "OCR locked"}`}
           />
         </div>
 
-        {/* Wallet Top-up */}
-        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-sm font-semibold">Translation Wallet (INR)</h2>
-            <p className="text-xs text-[var(--text-secondary)]">
-              Upgrading a plan does not deduct from your remaining translation balance.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={processing}
-              onClick={() => setShowTopupModal(true)}
-              className="rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+        {/* Monthly Quota Progress & BYOK Banner */}
+        <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold">Monthly Built-in AI Quota</h2>
+              <p className="text-xs text-[var(--text-secondary)]">
+                {hasByokKey
+                  ? "Your own API key (BYOK) is active — translations are unlimited."
+                  : `${monthlyCharsUsed.toLocaleString()} of ${monthlyCharLimit.toLocaleString()} characters used (${quotaPct}%).`}
+              </p>
+            </div>
+            <Link
+              href="/translate?tab=settings"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition"
             >
-              + Add Balance
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setAutoDebit((prev) => {
-                  const next = !prev;
-                  toast.success(next ? "Auto-Debit enabled" : "Auto-Debit disabled");
-                  return next;
-                });
-              }}
-              className={`rounded-md border px-3 py-1.5 text-xs font-medium cursor-pointer transition ${
-                autoDebit
-                  ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
-              }`}
-            >
-              Auto-Debit: {autoDebit ? "ON" : "OFF"}
-            </button>
+              <KeyIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+              <span>{hasByokKey ? "Manage BYOK Key" : "Add Free BYOK Key"}</span>
+            </Link>
           </div>
+          {!hasByokKey && (
+            <div className="h-2 w-full rounded-full bg-[var(--bg-secondary)] overflow-hidden">
+              <div
+                className="h-full bg-[var(--accent)] transition-all duration-300"
+                style={{ width: `${quotaPct}%` }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Plans */}
@@ -240,15 +181,19 @@ export default function BillingPage() {
                   <ul className="mt-4 space-y-2 text-xs text-[var(--text-secondary)]">
                     <li className="flex items-center gap-2">
                       <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                      Up to {p.maxKeys} keys per file
+                      {p.monthlyCharLimit.toLocaleString()} AI chars / month
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                      ₹{p.perKeyInr} per translated key
+                      Unlimited with BYOK
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                      Up to {p.maxBatchLanguages} batch languages
+                      Up to {p.maxKeys} keys/file • {p.maxBatchLanguages} batch langs
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircleIcon className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                      {p.ocrAndUrlEnabled ? "OCR-to-JSON & URL Import" : "JSON & CSV Upload"}
                     </li>
                   </ul>
                 </div>
@@ -280,18 +225,18 @@ export default function BillingPage() {
         {/* Billing History */}
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-4 py-3 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-xs font-semibold">
-            Billing &amp; Usage History (INR)
+            Subscription Billing History (INR)
           </div>
           {billingHistory.length === 0 ? (
             <p className="p-6 text-xs text-[var(--text-muted)] text-center">
-              No transactions yet.
+              No subscription payments yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                   <tr>
-                    <th className="py-2 px-4 font-medium">Description</th>
+                    <th className="py-2 px-4 font-medium">Plan</th>
                     <th className="py-2 px-4 font-medium">Amount</th>
                     <th className="py-2 px-4 font-medium">Status</th>
                     <th className="py-2 px-4 font-medium">Date</th>
@@ -316,57 +261,6 @@ export default function BillingPage() {
           )}
         </div>
       </div>
-
-      {/* Top-Up Modal */}
-      {showTopupModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
-        >
-          <div className="w-full max-w-sm rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] p-5 shadow-xl">
-            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-              Add INR Balance
-            </h3>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Enter an amount between ₹100 and ₹50,000.
-            </p>
-            <input
-              type="number"
-              min={100}
-              max={50000}
-              value={topupAmount}
-              onChange={(e) => setTopupAmount(e.target.value)}
-              className="mt-4 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
-            />
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowTopupModal(false)}
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={processing}
-                onClick={async () => {
-                  const amt = Number(topupAmount);
-                  if (!Number.isFinite(amt) || amt < 100 || amt > 50000) {
-                    toast.error("Enter a valid amount (₹100 - ₹50,000).");
-                    return;
-                  }
-                  await handleAddBalance(amt);
-                  setShowTopupModal(false);
-                }}
-                className="rounded-md bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
-              >
-                {processing ? "Adding..." : "Add Funds"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </AppShell>
   );
 }
