@@ -92,3 +92,6 @@ app/
 - **Languages:** Supported language lists are fetched from `libretranslate.com`.
 - **OCR:** Uploaded images are processed via `api.ocr.space`.
 - **Local Data:** Translation Memory and History are stored locally in your browser's IndexedDB.
+
+
+
